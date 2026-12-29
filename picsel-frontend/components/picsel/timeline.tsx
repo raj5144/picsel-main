@@ -7,30 +7,25 @@ import {
   ChevronRight,
   Clock,
   Compass,
-  Flame,
   Hammer,
-  Moon,
   Sparkles,
   Trophy,
+  Users,
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { assetPath, TIMELINE_STAGES } from "@/lib/site";
 import { sound } from "@/lib/sound";
-import { EndBlockIcon, GrassBlockIcon, NetherBlockIcon } from "./brand";
 
-const STAGE_ICONS = [Compass, Hammer, Flame, Moon, Sparkles, Trophy];
+const STAGE_ICONS = [Users, Hammer, Trophy];
 
 const CREEPER_NOTES = [
-  "All aboard! Morning check-in at VESIT!",
-  "Sun is high! Start committing!",
-  "Sunset glow—Nether mentor check!",
-  "Midnight speedrun under the moon!",
-  "Day 2 sunrise! Polish your build!",
-  "Noon finale: Present to the Realm!",
+  "Online preliminary review and shortlisting",
+  "Day 1 · Friday, 5 February 2027 · tentative",
+  "Day 2 · Saturday, 6 February 2027 · tentative",
 ];
 
-const TRACK_STATIONS = [8, 24.8, 41.6, 58.4, 75.2, 92];
+const TRACK_STATIONS = [12, 50, 88];
 
 type TimeOfDayKey = "sunrise" | "noon" | "sunset" | "night";
 
@@ -61,32 +56,29 @@ const TIME_SCENES: Record<
 };
 
 const PHASE_TIME_OF_DAY: TimeOfDayKey[] = [
-  "sunrise", // Phase 01 · Day 1 · 08:30 AM
-  "noon", // Phase 02 · Day 1 · 11:00 AM
-  "sunset", // Phase 03 · Day 1 · 04:30 PM
-  "night", // Phase 04 · Day 1 · 11:59 PM
-  "sunrise", // Phase 05 · Day 2 · 08:00 AM
-  "noon", // Phase 06 · Day 2 · 11:30 AM
+  "sunrise",
+  "noon",
+  "sunset",
 ];
 
 const WORLD_THEME: Record<
   string,
   { accent: string; glow: string; bgTint: string }
 > = {
-  Overworld: {
+  "Day 0": {
     accent: "#88e33e",
     glow: "rgba(136, 227, 62, 0.25)",
     bgTint: "rgba(93, 164, 51, 0.22)",
   },
-  Nether: {
+  "Day 1": {
+    accent: "#4dedf4",
+    glow: "rgba(77, 237, 244, 0.25)",
+    bgTint: "rgba(77, 237, 244, 0.12)",
+  },
+  "Day 2": {
     accent: "#ff773d",
     glow: "rgba(255, 119, 61, 0.28)",
     bgTint: "rgba(230, 67, 38, 0.24)",
-  },
-  "The End": {
-    accent: "#d670ff",
-    glow: "rgba(214, 112, 255, 0.28)",
-    bgTint: "rgba(156, 56, 207, 0.24)",
   },
 };
 
@@ -94,16 +86,12 @@ function splitDayTime(dayStr: string): { dayLabel: string; timeLabel: string } {
   const parts = dayStr.split("·").map((s) => s.trim());
   return {
     dayLabel: (parts[0] ?? "Day 1").toUpperCase(),
-    timeLabel: parts[1] ?? "",
+    timeLabel: parts.slice(1).join(" · "),
   };
 }
 
 function WorldBlockBadge({ world }: { world: string }) {
-  if (world === "Overworld")
-    return <GrassBlockIcon className="size-4 shrink-0" />;
-  if (world === "Nether")
-    return <NetherBlockIcon className="size-4 shrink-0" />;
-  return <EndBlockIcon className="size-4 shrink-0" />;
+  return <CalendarDays className="size-4 shrink-0" aria-hidden="true" />;
 }
 
 /**
@@ -176,7 +164,7 @@ export function Timeline() {
   const stage = TIMELINE_STAGES[selectedIndex];
   const timeKey = PHASE_TIME_OF_DAY[selectedIndex] ?? "sunrise";
   const activeScene = TIME_SCENES[timeKey];
-  const theme = WORLD_THEME[stage.world] ?? WORLD_THEME.Overworld;
+  const theme = WORLD_THEME[stage.world] ?? WORLD_THEME["Day 1"];
   const StageIcon = STAGE_ICONS[selectedIndex] ?? Compass;
   const cartPercent = TRACK_STATIONS[selectedIndex] ?? 8;
   const atLastStage = selectedIndex === TIMELINE_STAGES.length - 1;
@@ -263,11 +251,11 @@ export function Timeline() {
           <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/25 bg-black/65 px-3.5 py-1 backdrop-blur-sm">
             <CalendarDays className="size-3.5 text-[#ffdd59]" />
             <span className="font-pixel text-[11px] uppercase tracking-widest text-[#ffdd59]">
-              SECTOR 05 · {activeScene.label}
+              ONLINE ROUND + TWO OFFLINE DAYS · {activeScene.label}
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
-            QUEST TIMELINE
+            HACKATHON TIMELINE
           </h2>
         </header>
 
@@ -294,7 +282,7 @@ export function Timeline() {
                   </span>
                   <div>
                     <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffdd59]">
-                      {dayLabel} · SCHEDULE CHECKPOINT
+                      {dayLabel} · SCHEDULE
                     </span>
                     <span className="font-pixel text-base sm:text-xl text-white mc-text-shadow">
                       {timeLabel}
@@ -312,7 +300,7 @@ export function Timeline() {
                     }}
                   >
                     <StageIcon className="size-3.5" />
-                    PHASE {stage.phase}/0{TIMELINE_STAGES.length}
+                    STAGE {selectedIndex + 1}/0{TIMELINE_STAGES.length}
                   </span>
 
                   <span className="inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/50 px-2.5 py-1 font-mono text-xs text-white/95">
@@ -334,8 +322,8 @@ export function Timeline() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5">
                 <span className="font-mono text-xs font-semibold text-white/80">
                   {atLastStage
-                    ? "Last stop reached · Scroll down for FAQ"
-                    : `Scroll down -> Phase 0${selectedIndex + 2} (${splitDayTime(TIMELINE_STAGES[selectedIndex + 1].day).timeLabel})`}
+                    ? "Day 2 · Scroll down for FAQ"
+                    : `Next: ${splitDayTime(TIMELINE_STAGES[selectedIndex + 1].day).dayLabel}`}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -343,7 +331,7 @@ export function Timeline() {
                     type="button"
                     onClick={() => triggerStage(selectedIndex - 1)}
                     disabled={selectedIndex === 0}
-                    aria-label="Previous timeline phase"
+                    aria-label="Previous event stage"
                     className="mc-btn-stone inline-flex items-center gap-1 rounded px-3.5 py-1.5 font-pixel text-[10px] tracking-wider disabled:opacity-40"
                   >
                     <ChevronLeft className="size-3.5" />
@@ -353,7 +341,7 @@ export function Timeline() {
                     type="button"
                     onClick={() => triggerStage(selectedIndex + 1)}
                     disabled={atLastStage}
-                    aria-label="Next timeline phase"
+                    aria-label="Next event stage"
                     className="mc-btn-wood inline-flex items-center gap-1 rounded px-3.5 py-1.5 font-pixel text-[10px] tracking-wider disabled:opacity-40"
                   >
                     <span>NEXT</span>
@@ -416,8 +404,8 @@ export function Timeline() {
             className="pointer-events-none absolute left-0 top-[19px] h-1 bg-[#ff4757] shadow-[0_0_12px_#ff4757]"
           />
 
-          {/* 6 Station Stops with Day + Time Clearly Displayed */}
-          <div className="relative mx-auto grid max-w-[1440px] grid-cols-6 px-1.5 sm:px-6">
+          {/* One station for each day of the two-day event */}
+          <div className="relative mx-auto grid max-w-[1440px] grid-cols-3 px-1.5 sm:px-6">
             {TIMELINE_STAGES.map((stop, idx) => {
               const isCurrent = idx === selectedIndex;
               const isVisited = idx <= selectedIndex;

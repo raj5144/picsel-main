@@ -37,19 +37,15 @@ const FAQ_CATEGORIES: FaqCategory[] = [
     questions: [
       {
         q: "What is PICSEL?",
-        a: "PICSEL (Three Worlds. One Big Idea.) is VESIT-MCA and SPICE’s flagship 24-hour Minecraft-themed hackathon built around grounded impact, bold systems, and future-facing innovation.",
+        a: "PICSEL is a two-day, offline student hackathon hosted at VESIT Campus, Mumbai.",
       },
       {
-        q: "Who can participate?",
-        a: "Any undergraduate or postgraduate student across India with a passion for building software or hardware prototypes can apply.",
-      },
-      {
-        q: "What is the event format?",
-        a: "PICSEL is an in-person, 24-hour offline hackathon hosted at VESIT Campus, Chembur, Mumbai, culminating in live finalist demos.",
+        q: "When is PICSEL?",
+        a: "The tentative dates are Friday, 5 February and Saturday, 6 February 2027. These dates are not finalized.",
       },
       {
         q: "Where will the event be held?",
-        a: "On-campus at Vivekanand Education Society’s Institute of Technology (VESIT), Chembur, Mumbai during the first week of November 2026.",
+        a: "PICSEL is planned as an offline event at VESIT Campus, Mumbai. More specific venue instructions will be announced.",
       },
     ],
   },
@@ -59,73 +55,81 @@ const FAQ_CATEGORIES: FaqCategory[] = [
     accent: "#4dedf4",
     questions: [
       {
+        q: "Who is eligible, and how many people can be on a team?",
+        a: "Students across VESIT departments, including B.E., MCA, and M.Tech, from first year through final year are eligible. Teams are expected to have mostly three members; final team rules are to be announced.",
+      },
+      {
+        q: "How many participants are expected?",
+        a: "Expected participation is estimated at 1,000–1,500 people. This is an estimate, not confirmed attendance.",
+      },
+      {
+        q: "When does registration open or close?",
+        a: "Registration dates, deadlines, and requirements have not been announced.",
+      },
+      {
         q: "Is there a registration fee?",
-        a: "Zero emeralds! Participation in PICSEL is 100% free for all shortlisted squads—meals, swag loot, Wi-Fi, and workspace are all covered.",
-      },
-      {
-        q: "How many members per team?",
-        a: "Guild teams can have 2 to 4 builders. Solo applicants can join our community Discord / WhatsApp group once live to team up before kickoff.",
-      },
-      {
-        q: "When do registrations open?",
-        a: 'Exact November 2026 dates and registration links are dropping soon—click "Register" in the navbar or spawn beacon to join the alert list.',
+        a: "A registration fee has not been announced.",
       },
     ],
   },
   {
     id: "worlds",
-    label: "Worlds & Builds",
+    label: "Challenge Details",
     accent: "#c084fc",
     questions: [
       {
-        q: "Do we need to build a Minecraft mod?",
-        a: "No Minecraft mod required! Overworld, Nether, and The End represent our three problem tracks—build with web, mobile, AI, cloud, or hardware using any stack you love.",
+        q: "What is the hackathon theme?",
+        a: "The challenge theme and detailed problem statements are being finalized.",
       },
       {
-        q: "Can we start coding before kickoff?",
-        a: "All code, designs, and commits must be created fresh during the 24-hour sprint window. Open-source libraries, APIs, and boilerplate starters are welcome.",
+        q: "What are the judging criteria and awards?",
+        a: "The judging criteria and award format are still being finalized and will be announced when confirmed.",
       },
       {
-        q: "Can we switch tracks after spawning?",
-        a: "Teams select their primary dimension (Overworld, Nether, or The End) before submitting their architectural lock-in in Phase 02.",
+        q: "What happens during the event?",
+        a: "An online preliminary selection round comes first, followed by two offline hackathon days. The agenda and activity timings are shown in the timeline and may be updated when confirmed.",
+      },
+      {
+        q: "What equipment or materials should participants bring?",
+        a: "Participant instructions and equipment requirements have not yet been announced.",
       },
     ],
   },
   {
-    id: "prizes",
-    label: "Prizes & Bounties",
+    id: "selection",
+    label: "Evaluation & Selection",
     accent: "#ffaa00",
     questions: [
       {
-        q: "What can winning teams earn?",
-        a: "A ₹85,000+ podium cash vault across 1st, 2nd, and 3rd places, ₹15,000+ in special dimensional bounties, custom Minecraft trophies, swag kits, and sponsor cloud credits.",
+        q: "How will teams be evaluated or shortlisted?",
+        a: "Online submissions are reviewed to shortlist groups for the hackathon. Further evaluations and shortlisting take place during the two offline days. Detailed selection criteria are being finalized.",
       },
       {
-        q: "Are there special category bounties?",
-        a: "Yes! Extra bounties reward Best Texture Pack (UI/UX), Redstone Architecture (Code Quality), Overworld Community Choice, and Best Solo/Duo Speedrunner.",
-      },
-      {
-        q: "Do all finalists receive certificates?",
-        a: "Every team that ships and demos a working build receives official VESIT-MCA & SPICE participation or merit certificates.",
+        q: "When will the final agenda be available?",
+        a: "The detailed schedule, evaluation process, and selection details will be shared after they are finalized.",
       },
     ],
   },
   {
-    id: "logistics",
-    label: "Event & Logistics",
+    id: "sponsors",
+    label: "Sponsors & Mentorship",
     accent: "#ff7043",
     questions: [
       {
-        q: "What should we bring to VESIT?",
-        a: "Bring your laptops, chargers, extension cords if needed, and valid student ID cards. Everything else—Wi-Fi, power desks, meals, and coffee—will be ready on-site.",
+        q: "Who are the official sponsors?",
+        a: "Confirmed sponsor information: Sooshmaps was the first official sponsor and provided ₹15,000 in cash sponsorship; Subodh Runwal Group was the second official sponsor, is a Gold Sponsor, and provided ₹30,000 in cash sponsorship; MongoDB is an in-kind sponsor; and Sushrut P is identified as a Silver Sponsor, with contribution details not confirmed.",
       },
       {
-        q: "Will meals and rest areas be provided?",
-        a: "Yes—lunch, evening snacks, midnight fuel stations, breakfast, and quiet campus rest rooms are arranged across the full 24 hours.",
+        q: "What does MongoDB contribute?",
+        a: "MongoDB's confirmed in-kind support includes $500 worth of MongoDB Atlas credits, mentorship support, participation in final-round judging, workshops for VESIT MCA students, and goodies (quantity to be confirmed). This is not a cash sponsorship.",
       },
       {
-        q: "Will mentors be around overnight?",
-        a: "Industry mentors and alumni engineers will roam the tables during mentor rounds and stay available to unblock your architecture through the night.",
+        q: "Are sponsor workshops or mentorship scheduled?",
+        a: "MongoDB has confirmed mentorship support and workshops for VESIT MCA students. Dates and timings have not been announced.",
+      },
+      {
+        q: "How can I contact the organizers about sponsorship?",
+        a: "Email spice.mca@ves.ac.in for sponsorship enquiries.",
       },
     ],
   },
@@ -137,7 +141,7 @@ function CategoryIcon({ id }: { id: string }) {
     return <Users className="size-4 shrink-0 text-[#4dedf4]" />;
   if (id === "worlds")
     return <Code2 className="size-4 shrink-0 text-[#c084fc]" />;
-  if (id === "prizes")
+  if (id === "selection")
     return <Trophy className="size-4 shrink-0 text-[#ffaa00]" />;
   return <MapPin className="size-4 shrink-0 text-[#ff7043]" />;
 }

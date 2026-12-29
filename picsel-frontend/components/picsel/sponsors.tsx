@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Sparkles,
   X,
 } from "lucide-react";
@@ -13,363 +12,66 @@ import { useEffect, useState } from "react";
 import { assetPath } from "@/lib/site";
 import { sound } from "@/lib/sound";
 
-type SponsorTier = "gold" | "silver" | "bronze";
-
-interface ChestSlotItem {
+interface Sponsor {
   id: string;
-  shortLabel: string;
   name: string;
-  tier: SponsorTier;
-  tierTitle: string;
-  index: number;
-  stackCount: number;
-  tagline: string;
-  enchantment: string;
-  about: string;
-  perks: string[];
-  websiteUrl: string;
-  websiteLabel: string;
+  shortLabel: string;
+  category: "cash" | "in-kind" | "unconfirmed";
+  classification?: "Gold Sponsor" | "Silver Sponsor";
+  contribution: string;
+  summary: string;
+  support: string[];
 }
 
-const GOLD_SLOTS: ChestSlotItem[] = [
+const SPONSORS: Sponsor[] = [
   {
-    id: "gold-1",
-    shortLabel: "REDSTONE CLOUD",
-    name: "Redstone Cloud",
-    tier: "gold",
-    tierTitle: "TIER I · GOLD SPONSOR",
-    index: 0,
-    stackCount: 64,
-    tagline: "Serverless GPU Clusters & Edge Compute",
-    enchantment: "Enchantment: Infinite Compute IV",
-    about:
-      "Redstone Cloud powers AI-native developer workflows with instant GPU clusters, low-latency inference endpoints, and zero-config preview environments.",
-    perks: [
-      "+ $500 GPU Compute Credits per finalist team",
-      "+ Live Cloud Architecture mentorship at Overworld & Nether",
-    ],
-    websiteUrl: "https://example.com/?sponsor=redstone-cloud",
-    websiteLabel: "redstonecloud.example",
+    id: "sooshmaps",
+    name: "Sooshmaps",
+    shortLabel: "SOOSHMAPS",
+    category: "cash",
+    contribution: "₹15,000 official cash sponsorship",
+    summary: "The first official PICSEL sponsor.",
+    support: ["Official cash sponsorship: ₹15,000"],
   },
   {
-    id: "gold-2",
-    shortLabel: "VOXEL DB",
-    name: "VoxelDB",
-    tier: "gold",
-    tierTitle: "TIER I · GOLD SPONSOR",
-    index: 1,
-    stackCount: 64,
-    tagline: "Distributed Vector & Real-Time State Engine",
-    enchantment: "Enchantment: Sub-Millisecond Query III",
-    about:
-      "VoxelDB is a multi-region distributed database built for high-throughput apps, combining hybrid vector search with real-time multiplayer state sync.",
-    perks: [
-      "+ Unlimited Pro Sandboxes for all PICSEL builders",
-      "+ $300 Best Database Architecture bounty",
-    ],
-    websiteUrl: "https://example.com/?sponsor=voxel-db",
-    websiteLabel: "voxeldb.example",
+    id: "subodh-runwal-group",
+    name: "Subodh Runwal Group",
+    shortLabel: "SUBODH RUNWAL",
+    category: "cash",
+    classification: "Gold Sponsor",
+    contribution: "₹30,000 official cash sponsorship",
+    summary: "The second official PICSEL sponsor.",
+    support: ["Official cash sponsorship: ₹30,000"],
   },
   {
-    id: "gold-3",
-    shortLabel: "CRAFTFORGE AI",
-    name: "CraftForge AI",
-    tier: "gold",
-    tierTitle: "TIER I · GOLD SPONSOR",
-    index: 2,
-    stackCount: 64,
-    tagline: "Agentic Evaluation & Model Routing SDK",
-    enchantment: "Enchantment: Precision Eval V",
-    about:
-      "CraftForge AI gives engineering teams unified model routing, structured eval suites, and live trace observability from prototype through production.",
-    perks: [
-      "+ Free API Gateway Quota during the 36-hour sprint",
-      "+ Fast-track engineering interviews for top finishers",
+    id: "sushrut-p",
+    name: "Sushrut P",
+    shortLabel: "SUSHRUT P",
+    category: "unconfirmed",
+    classification: "Silver Sponsor",
+    contribution: "Silver Sponsor · contribution details to be confirmed",
+    summary: "Sushrut P is identified as a Silver Sponsor. Contribution details have not been confirmed.",
+    support: ["Silver Sponsor", "Contribution details to be confirmed"],
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    shortLabel: "MONGODB",
+    category: "in-kind",
+    contribution: "In-kind sponsorship",
+    summary: "MongoDB's contribution is in-kind, not a cash sponsorship.",
+    support: [
+      "$500 worth of MongoDB Atlas credits",
+      "Mentorship support",
+      "Participation in judging the final round",
+      "Workshops for VESIT MCA students",
+      "Goodies; quantity to be confirmed",
     ],
-    websiteUrl: "https://example.com/?sponsor=craftforge-ai",
-    websiteLabel: "craftforge.example",
   },
 ];
 
-const SILVER_SLOTS: ChestSlotItem[] = [
-  {
-    id: "silver-1",
-    shortLabel: "NETHERNET",
-    name: "NetherNet",
-    tier: "silver",
-    tierTitle: "TIER II · SILVER SPONSOR",
-    index: 0,
-    stackCount: 32,
-    tagline: "Global Edge Routing & Zero-Trust Tunneling",
-    enchantment: "Enchantment: Low-Ping Warp II",
-    about:
-      "NetherNet secures webhooks, internal APIs, and distributed microservices across 90+ global edge nodes with sub-15ms routing.",
-    perks: [
-      "+ Pro Tunneling & Custom Domains for hackathon demos",
-      "+ Dedicated API security clinic on Day 1",
-    ],
-    websiteUrl: "https://example.com/?sponsor=nethernet",
-    websiteLabel: "nethernet.example",
-  },
-  {
-    id: "silver-2",
-    shortLabel: "BLOCKSMITH",
-    name: "BlockSmith",
-    tier: "silver",
-    tierTitle: "TIER II · SILVER SPONSOR",
-    index: 1,
-    stackCount: 32,
-    tagline: "Deterministic Builds & Container Registry",
-    enchantment: "Enchantment: Fast Forge II",
-    about:
-      "BlockSmith eliminates flaky builds with hermetic CI runners, instant layer caching, and signed container deployments.",
-    perks: [
-      "+ 10,000 free parallel build minutes per squad",
-      "+ Limited-edition pixel hardware sticker drops",
-    ],
-    websiteUrl: "https://example.com/?sponsor=blocksmith",
-    websiteLabel: "blocksmith.example",
-  },
-  {
-    id: "silver-3",
-    shortLabel: "PISTONPAY",
-    name: "PistonPay",
-    tier: "silver",
-    tierTitle: "TIER II · SILVER SPONSOR",
-    index: 2,
-    stackCount: 32,
-    tagline: "Developer Billing & Usage Metering APIs",
-    enchantment: "Enchantment: Instant Checkout II",
-    about:
-      "PistonPay lets SaaS and AI startups launch usage-based billing, metered webhooks, and compliant invoicing in five lines of code.",
-    perks: [
-      "+ Sandbox Fintech Test Kit + Stripe-free test cards",
-      "+ FinTech Best UX special mention swag chest",
-    ],
-    websiteUrl: "https://example.com/?sponsor=pistonpay",
-    websiteLabel: "pistonpay.example",
-  },
-  {
-    id: "silver-4",
-    shortLabel: "ENDERAUTH",
-    name: "EnderAuth",
-    tier: "silver",
-    tierTitle: "TIER II · SILVER SPONSOR",
-    index: 3,
-    stackCount: 32,
-    tagline: "Passkey Authentication & Fine-Grained RBAC",
-    enchantment: "Enchantment: Shield Wall II",
-    about:
-      "EnderAuth drops passwordless WebAuthn passkeys, organization SSO, and role-based permissions straight into modern web apps.",
-    perks: [
-      "+ 50,000 monthly active users free for 12 months",
-      "+ Live Auth & Security review before judging",
-    ],
-    websiteUrl: "https://example.com/?sponsor=enderauth",
-    websiteLabel: "enderauth.example",
-  },
-];
+const TOTAL_CHEST_FRAMES = 17;
 
-const BRONZE_ITEMS: Array<{
-  shortLabel: string;
-  name: string;
-  tagline: string;
-  about: string;
-  perk: string;
-  slug: string;
-}> = [
-  {
-    shortLabel: "TRCH",
-    name: "TorchUI",
-    tagline: "Accessible Pixel & React Component Kit",
-    about:
-      "Open-source accessible UI primitives and game-inspired design tokens built for rapid frontend prototyping.",
-    perk: "+ Pro Theme Pack unlock codes for all teams",
-    slug: "torchui",
-  },
-  {
-    shortLabel: "PICK",
-    name: "PickaxeJS",
-    tagline: "Zero-Overhead TypeScript Monorepo CLI",
-    about:
-      "Blazing-fast task graph runner that keeps TypeScript workspaces, linters, and test suites synced in milliseconds.",
-    perk: "+ Sponsor Swag Bags & mechanical keycaps",
-    slug: "pickaxejs",
-  },
-  {
-    shortLabel: "ANVL",
-    name: "AnvilOps",
-    tagline: "One-Click Postgres Branching",
-    about:
-      "Spin up copy-on-write PostgreSQL preview branches for every pull request without duplicating seed storage.",
-    perk: "+ 6 months Pro DB branching for participants",
-    slug: "anvilops",
-  },
-  {
-    shortLabel: "POTN",
-    name: "PotionLab",
-    tagline: "Synthetics & API Load Testing",
-    about:
-      "Script realistic browser and API load tests in plain TypeScript and catch regressions before demo day.",
-    perk: "+ Free Stress-Test Benchmark runs during finals",
-    slug: "potionlab",
-  },
-  {
-    shortLabel: "CMPS",
-    name: "CompassMap",
-    tagline: "Open Vector Maps & Geo-Routing",
-    about:
-      "Developer-friendly vector tile APIs and lightweight indoor/outdoor routing engines for civic tech builders.",
-    perk: "+ 1M free Map Tile & Geocoding calls",
-    slug: "compassmap",
-  },
-  {
-    shortLabel: "LNTN",
-    name: "LanternSec",
-    tagline: "Secret Scanning & SBOM Guard",
-    about:
-      "Automated dependency auditing and commit secret detection that keeps hackathon repos leak-free.",
-    perk: "+ Priority security badges & merch pack",
-    slug: "lanternsec",
-  },
-  {
-    shortLabel: "MKIT",
-    name: "MineKit",
-    tagline: "Local WebSocket Multiplayer Relay",
-    about:
-      "Drop-in real-time presence, cursor sync, and shared canvas state for collaborative web apps.",
-    perk: "+ Unlimited Hackathon Relay Channels",
-    slug: "minekit",
-  },
-  {
-    shortLabel: "BIOM",
-    name: "BiomeDB",
-    tagline: "Edge SQLite Replication Toolkit",
-    about:
-      "Replicate embedded SQLite databases close to users with automatic conflict-free reads and snapshots.",
-    perk: "+ Early-access Edge Pro Starter credits",
-    slug: "biomedb",
-  },
-  {
-    shortLabel: "PRTL",
-    name: "PortalCLI",
-    tagline: "Terminal Workflows & Log Streaming",
-    about:
-      "Unified terminal multiplexer and structured log tailing utility built for shipping under hackathon deadlines.",
-    perk: "+ Community Fuel & Midnight Coffee Sponsor",
-    slug: "portalcli",
-  },
-];
-
-const BRONZE_SLOTS: ChestSlotItem[] = BRONZE_ITEMS.map((entry, idx) => ({
-  id: `bronze-${idx + 1}`,
-  shortLabel: entry.shortLabel,
-  name: entry.name,
-  tier: "bronze",
-  tierTitle: "TIER III · COMMUNITY ALLY",
-  index: idx,
-  stackCount: 16,
-  tagline: entry.tagline,
-  enchantment: "Enchantment: Builder Boost I",
-  about: entry.about,
-  perks: [entry.perk, "+ Listed in PICSEL Loot Hall of Allies"],
-  websiteUrl: `https://example.com/?sponsor=${entry.slug}`,
-  websiteLabel: `${entry.slug}.example`,
-}));
-
-const ALL_SPONSORS: ChestSlotItem[] = [
-  ...GOLD_SLOTS,
-  ...SILVER_SLOTS,
-  ...BRONZE_SLOTS,
-];
-
-const TOTAL_CHEST_FRAMES = 17; // frames 0..16 extracted cleanly from Xmas_Chest.gif
-
-const TIER_STYLES: Record<
-  SponsorTier,
-  { nameColor: string; badgeClass: string; borderGlow: string }
-> = {
-  gold: {
-    nameColor: "text-[#ffaa00]",
-    badgeClass: "border-[#ffaa00]/55 bg-[#ffaa00]/15 text-[#ffd700]",
-    borderGlow: "shadow-[inset_0_0_0_2px_#ffaa00]",
-  },
-  silver: {
-    nameColor: "text-[#55ffff]",
-    badgeClass: "border-[#55ffff]/50 bg-[#55ffff]/15 text-[#a5f3fc]",
-    borderGlow: "shadow-[inset_0_0_0_2px_#55ffff]",
-  },
-  bronze: {
-    nameColor: "text-[#ff9b54]",
-    badgeClass: "border-[#ff9b54]/50 bg-[#ff9b54]/15 text-[#fdba74]",
-    borderGlow: "shadow-[inset_0_0_0_2px_#d97736]",
-  },
-};
-
-function TierOreIcon({
-  tier,
-  index = 0,
-  large = false,
-}: {
-  tier: SponsorTier;
-  index?: number;
-  large?: boolean;
-}) {
-  if (tier === "gold") {
-    return (
-      <svg
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        className={`${large ? "size-12 sm:size-14" : "size-14 sm:size-16"} shrink-0`}
-      >
-        <path d="M3 10l3-5h7l-3 5H3z" fill="#a86400" />
-        <path d="M4 9l2.5-4h6l-2.5 4H4z" fill="#ffd700" />
-        <rect x="6" y="5" width="4" height="2" fill="#fff29c" />
-        <path d="M3 10h7v2H3v-2zm7 0l3-5v2l-3 5v-2z" fill="#d48800" />
-      </svg>
-    );
-  }
-
-  if (tier === "silver") {
-    return (
-      <svg
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        className={`${large ? "size-11 sm:size-12" : "size-11 sm:size-12"} shrink-0`}
-      >
-        <path d="M3 10l3-5h7l-3 5H3z" fill="#64748b" />
-        <path d="M4 9l2.5-4h6l-2.5 4H4z" fill="#e2e8f0" />
-        <rect x="6" y="5" width="4" height="2" fill="#ffffff" />
-        <path d="M3 10h7v2H3v-2zm7 0l3-5v2l-3 5v-2z" fill="#94a3b8" />
-      </svg>
-    );
-  }
-
-  // Tier 3 alternating Copper / Redstone / Lapis ores
-  const palette =
-    index % 3 === 0
-      ? { dark: "#854d27", main: "#d97736", light: "#fbbf8f" }
-      : index % 3 === 1
-        ? { dark: "#1e3a8a", main: "#2563eb", light: "#60a5fa" }
-        : { dark: "#7f1d1d", main: "#dc2626", light: "#f87171" };
-
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      className={`${large ? "size-10 sm:size-11" : "size-5 sm:size-6"} shrink-0`}
-    >
-      <rect x="4" y="4" width="8" height="8" fill={palette.dark} />
-      <rect x="5" y="5" width="6" height="6" fill={palette.main} />
-      <rect x="5" y="5" width="3" height="2" fill={palette.light} />
-    </svg>
-  );
-}
-
-/**
- * Plays the exact 17-frame lid opening/closing sequence extracted from Xmas_Chest.gif
- * using a single preloaded horizontal spritesheet (zero flicker, zero jerk).
- */
 function XmasChestSprite({ isOpen }: { isOpen: boolean }) {
   const [frameIndex, setFrameIndex] = useState(0);
 
@@ -377,10 +79,7 @@ function XmasChestSprite({ isOpen }: { isOpen: boolean }) {
     const target = isOpen ? TOTAL_CHEST_FRAMES - 1 : 0;
     if (frameIndex === target) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setFrameIndex(target);
       return;
     }
@@ -411,11 +110,7 @@ function XmasChestSprite({ isOpen }: { isOpen: boolean }) {
       />
       <div
         role="img"
-        aria-label={
-          isOpen
-            ? "Opened Minecraft Sponsor Loot Chest"
-            : "Closed Minecraft Sponsor Loot Chest"
-        }
+        aria-label={isOpen ? "Opened sponsor chest" : "Closed sponsor chest"}
         style={{
           backgroundImage: `url(${assetPath("/picsel/chest-spritesheet.png")})`,
           backgroundSize: `${TOTAL_CHEST_FRAMES * 100}% 100%`,
@@ -423,22 +118,27 @@ function XmasChestSprite({ isOpen }: { isOpen: boolean }) {
           backgroundRepeat: "no-repeat",
           imageRendering: "pixelated",
         }}
-        className="relative z-10 size-18 sm:size-20 drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)]"
+        className="relative z-10 size-18 drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)] sm:size-20"
       />
     </motion.div>
   );
 }
 
-function SponsorLoreDialog({
+function SponsorDialog({
   sponsor,
   onClose,
   onNavigate,
 }: {
-  sponsor: ChestSlotItem;
+  sponsor: Sponsor;
   onClose: () => void;
   onNavigate: (direction: -1 | 1) => void;
 }) {
-  const tierStyle = TIER_STYLES[sponsor.tier];
+  const accent =
+    sponsor.category === "cash"
+      ? "#ffdd59"
+      : sponsor.category === "in-kind"
+        ? "#4dedf4"
+        : "#c4b5fd";
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -459,7 +159,7 @@ function SponsorLoreDialog({
 
   return (
     <motion.div
-      key="sponsor-lore-backdrop"
+      key="sponsor-detail-backdrop"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -467,99 +167,92 @@ function SponsorLoreDialog({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="sponsor-lore-title"
+      aria-labelledby="sponsor-detail-title"
       className="fixed inset-0 z-[130] flex items-center justify-center bg-black/75 p-4 backdrop-blur-[2px]"
     >
-      {/* Classic Minecraft Dark-Purple Enchanted Item Tooltip Card */}
       <motion.div
         key={sponsor.id}
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-sm border-[3px] border-[#06000a] bg-[#100010]/[0.97] p-5 sm:p-6 shadow-[inset_0_0_0_2px_#5000ff,0_30px_80px_rgba(0,0,0,0.88)]"
+        onClick={(event) => event.stopPropagation()}
+        className="relative w-full max-w-lg rounded-sm border-[3px] border-[#06000a] bg-[#100010]/[0.97] p-5 shadow-[inset_0_0_0_2px_#5000ff,0_30px_80px_rgba(0,0,0,0.88)] sm:p-6"
       >
-        {/* Top Item Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#5000ff]/40 pb-4">
-          <div className="flex items-center gap-3.5">
-            <div
-              className={`relative flex size-16 shrink-0 items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] ${tierStyle.borderGlow}`}
+          <div>
+            <span
+              className="mb-2 inline-block rounded-sm border px-2 py-1 font-pixel text-[9px] tracking-wider"
+              style={{
+                color: accent,
+                borderColor: `${accent}66`,
+                backgroundColor: `${accent}1a`,
+              }}
             >
-              <TierOreIcon tier={sponsor.tier} index={sponsor.index} large />
-              <span className="absolute bottom-0.5 right-1 font-pixel text-[10px] text-white mc-text-shadow">
-                {sponsor.stackCount}
-              </span>
-            </div>
-
-            <div>
-              <span
-                className={`mb-1 inline-block rounded-sm border px-2 py-0.5 font-pixel text-[9px] tracking-wider ${tierStyle.badgeClass}`}
-              >
-                {sponsor.tierTitle}
-              </span>
-              <h3
-                id="sponsor-lore-title"
-                className={`font-pixel text-lg sm:text-xl tracking-wide mc-text-shadow ${tierStyle.nameColor}`}
-              >
-                {sponsor.name}
-              </h3>
-              <p className="mt-0.5 font-mono text-xs text-white/75">
-                {sponsor.tagline}
+              {sponsor.category === "cash"
+                ? "OFFICIAL CASH SPONSOR"
+                : sponsor.category === "in-kind"
+                  ? "OFFICIAL IN-KIND SPONSOR"
+                  : sponsor.classification?.toUpperCase() ?? "SPONSOR"}
+            </span>
+            {sponsor.classification && (
+              <p className="mt-2 font-mono text-xs font-semibold text-[#ffdd59]">
+                {sponsor.classification}
               </p>
-            </div>
+            )}
+            <h3
+              id="sponsor-detail-title"
+              className="font-pixel text-lg tracking-wide text-white mc-text-shadow sm:text-xl"
+            >
+              {sponsor.name}
+            </h3>
+            <p className="mt-2 font-mono text-sm text-white/85">
+              {sponsor.contribution}
+            </p>
           </div>
-
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sponsor details"
-            className="mc-btn-stone flex size-8 shrink-0 items-center justify-center rounded-sm text-white/85 hover:text-white cursor-pointer"
+            className="mc-btn-stone flex size-8 shrink-0 items-center justify-center rounded-sm text-white/85 hover:text-white"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        {/* Italic Enchantment & About Lore */}
-        <div className="space-y-3.5 py-4">
-          <p className="font-mono text-xs italic text-[#b97cff]">
-            {sponsor.enchantment}
+        <div className="space-y-4 py-4">
+          <p className="font-sans text-sm leading-relaxed text-white/90">
+            {sponsor.summary}
           </p>
-
-          <div>
-            <span className="mb-1 block font-pixel text-[10px] tracking-wider text-white/55">
-              ABOUT THIS ALLY
+          <div className="rounded-sm border border-white/15 bg-black/40 px-3.5 py-3">
+            <span
+              className="mb-2 block font-pixel text-[10px] tracking-wider"
+              style={{ color: accent }}
+            >
+              {sponsor.category === "unconfirmed"
+                ? "SPONSOR STATUS"
+                : "CONFIRMED CONTRIBUTION"}
             </span>
-            <p className="font-sans text-sm leading-relaxed text-white/90">
-              {sponsor.about}
-            </p>
-          </div>
-
-          <div className="rounded-sm border border-[#55ff55]/25 bg-[#09180c]/70 px-3.5 py-2.5">
-            <span className="mb-1.5 block font-pixel text-[10px] tracking-wider text-[#8be23e]">
-              LOOT ATTRIBUTES
-            </span>
-            <ul className="space-y-1">
-              {sponsor.perks.map((perk) => (
+            <ul className="space-y-2">
+              {sponsor.support.map((item) => (
                 <li
-                  key={perk}
-                  className="font-mono text-xs leading-snug text-[#55ff55]"
+                  key={item}
+                  className="font-mono text-xs leading-relaxed text-white/90"
                 >
-                  {perk}
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Action Bar: Website Link + Prev/Next */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#5000ff]/40 pt-4">
+        <div className="flex items-center justify-between gap-3 border-t border-[#5000ff]/40 pt-4">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => onNavigate(-1)}
               aria-label="Previous sponsor"
-              className="mc-btn-stone flex size-9 items-center justify-center rounded-sm cursor-pointer"
+              className="mc-btn-stone flex size-9 items-center justify-center rounded-sm"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -567,45 +260,70 @@ function SponsorLoreDialog({
               type="button"
               onClick={() => onNavigate(1)}
               aria-label="Next sponsor"
-              className="mc-btn-stone flex size-9 items-center justify-center rounded-sm cursor-pointer"
+              className="mc-btn-stone flex size-9 items-center justify-center rounded-sm"
             >
               <ChevronRight className="size-4" />
             </button>
-            <span className="ml-1.5 hidden sm:inline font-mono text-[11px] text-white/55">
-              {sponsor.websiteLabel}
-            </span>
           </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="mc-btn-stone rounded-sm px-3.5 py-2 font-pixel text-[10px] tracking-wider cursor-pointer"
-            >
-              CLOSE
-            </button>
-            <a
-              href={sponsor.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sound.playClick()}
-              className="mc-btn-wood inline-flex items-center gap-1.5 rounded-sm px-4 py-2 font-pixel text-[10px] tracking-wider text-white cursor-pointer"
-            >
-              <span>VISIT SITE</span>
-              <ExternalLink className="size-3.5" />
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mc-btn-stone rounded-sm px-4 py-2 font-pixel text-[10px] tracking-wider"
+          >
+            CLOSE
+          </button>
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
+function SponsorSlot({
+  sponsor,
+  onSelect,
+}: {
+  sponsor: Sponsor;
+  onSelect: () => void;
+}) {
+  const accent =
+    sponsor.category === "cash"
+      ? "#ffd700"
+      : sponsor.category === "in-kind"
+        ? "#4dedf4"
+        : "#c4b5fd";
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className="relative flex min-h-32 flex-col items-center justify-center gap-2 bg-[#8b8b8b] p-4 text-center shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] transition-colors hover:bg-[#9c9c9c] sm:min-h-36"
+      aria-label={`${sponsor.name}: ${sponsor.contribution}`}
+    >
+      <span
+        aria-hidden="true"
+        className="size-10 border-4 border-black/40"
+        style={{
+          background: `linear-gradient(135deg, ${accent} 0 42%, #4a4a4a 42% 58%, ${accent} 58%)`,
+          boxShadow: `inset 2px 2px 0 rgba(255,255,255,.55), 0 0 14px ${accent}55`,
+        }}
+      />
+      <span className="font-pixel text-[10px] leading-snug text-white mc-text-shadow sm:text-xs">
+        {sponsor.shortLabel}
+      </span>
+      {sponsor.classification && (
+        <span className="font-mono text-[9px] font-semibold text-[#ffdd59]">
+          {sponsor.classification}
+        </span>
+      )}
+      <span className="max-w-full truncate font-mono text-[10px] text-white">
+        {sponsor.contribution}
+      </span>
+    </button>
+  );
+}
+
 export function Sponsors() {
   const [chestOpen, setChestOpen] = useState(false);
-  const [selectedSponsor, setSelectedSponsor] = useState<ChestSlotItem | null>(
-    null,
-  );
+  const [selectedSponsor, setSelectedSponsor] = useState<Sponsor | null>(null);
 
   useEffect(() => {
     const handleStep = (event: Event) => {
@@ -625,30 +343,25 @@ export function Sponsors() {
   }, []);
 
   const toggleChest = () => {
-    if (chestOpen) {
-      sound.playClick();
-      setSelectedSponsor(null);
-      setChestOpen(false);
-    } else {
-      sound.playLevelUp();
-      setChestOpen(true);
-    }
+    sound.playClick();
+    setSelectedSponsor(null);
+    setChestOpen((open) => !open);
   };
 
-  const openSponsorLore = (item: ChestSlotItem) => {
+  const openSponsor = (sponsor: Sponsor) => {
     sound.playXpOrb();
-    setSelectedSponsor(item);
+    setSelectedSponsor(sponsor);
   };
 
   const navigateSponsor = (direction: -1 | 1) => {
     if (!selectedSponsor) return;
     sound.playClick();
-    const currentIndex = ALL_SPONSORS.findIndex(
-      (s) => s.id === selectedSponsor.id,
+    const currentIndex = SPONSORS.findIndex(
+      (sponsor) => sponsor.id === selectedSponsor.id,
     );
     const nextIndex =
-      (currentIndex + direction + ALL_SPONSORS.length) % ALL_SPONSORS.length;
-    setSelectedSponsor(ALL_SPONSORS[nextIndex]);
+      (currentIndex + direction + SPONSORS.length) % SPONSORS.length;
+    setSelectedSponsor(SPONSORS[nextIndex]);
   };
 
   return (
@@ -660,125 +373,91 @@ export function Sponsors() {
       <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-35" />
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center px-4 sm:px-6 lg:px-8">
-        {/* Consistent Section Header matching Problem Statements top offset & rhythm */}
-        <header className="mx-auto mb-3.5 sm:mb-4 max-w-3xl text-center">
-          <div className="mb-2 inline-flex items-center gap-2 rounded bg-[#233047]/90 border border-white/20 px-3.5 py-1">
+        <header className="mx-auto mb-3.5 max-w-3xl text-center sm:mb-4">
+          <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/20 bg-[#233047]/90 px-3.5 py-1">
             <Sparkles className="size-3.5 text-[#ffdd59]" />
             <span className="font-pixel text-[11px] uppercase tracking-widest text-[#ffdd59]">
-              SECTOR 03 · PARTNER LOOT CHEST
+              OFFICIAL PICSEL SPONSORS
             </span>
           </div>
-          <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
-            SPONSORS &amp; ALLIES
+          <h2 className="font-pixel text-2xl leading-tight tracking-wide text-white mc-text-shadow sm:text-4xl">
+            SPONSORS
           </h2>
         </header>
 
-        {/* Stage Area: Closed chest centers in the middle of the stage; glides down to bottom dock when opened */}
         <div className="relative flex w-full flex-1 flex-col items-center justify-center pb-24 sm:pb-28">
           <AnimatePresence>
             {chestOpen && (
               <motion.div
-                key="thrown-loot-gui"
+                key="sponsor-chest"
                 initial={{ opacity: 0, y: 150, scale: 0.42 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 140, scale: 0.42 }}
                 transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[660px] sm:max-w-[720px] origin-bottom rounded-sm border-2 border-black bg-[#c6c6c6] p-4 shadow-[inset_3px_3px_0_#ffffff,inset_-3px_-3px_0_#555555,0_26px_65px_rgba(0,0,0,0.65)] sm:p-5"
+                className="w-full max-w-[660px] origin-bottom rounded-sm border-2 border-black bg-[#c6c6c6] p-4 shadow-[inset_3px_3px_0_#ffffff,inset_-3px_-3px_0_#555555,0_26px_65px_rgba(0,0,0,0.65)] sm:max-w-[720px] sm:p-5"
               >
-                {/* Clean Minecraft Chest Title */}
-                <div className="mb-2.5 flex items-center justify-between px-0.5">
-                  <span className="font-pixel text-sm sm:text-base text-[#3f3f3f]">
-                    Large Chest
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-0.5">
+                  <span className="font-pixel text-sm text-[#3f3f3f] sm:text-base">
+                    Official Sponsors
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-[#555555]">
-                    CLICK ANY SLOT TO INSPECT
+                    SELECT A SPONSOR FOR DETAILS
                   </span>
                 </div>
 
-                {/* TIER 1: GOLD SPONSORS — 3 prominent symmetrical bays */}
                 <div className="mb-3">
-                  <span className="mb-1.5 block px-0.5 font-pixel text-[11px] sm:text-xs text-[#7a4b00]">
-                    GOLD SPONSORS
+                  <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#7a4b00] sm:text-xs">
+                    CASH SPONSORS
                   </span>
-                  <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                    {GOLD_SLOTS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => openSponsorLore(item)}
-                        className="relative flex h-[150px] sm:h-[176px] flex-col items-center justify-center gap-2 bg-[#8b8b8b] p-3 text-center shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] transition-colors hover:bg-[#9c9c9c] cursor-pointer"
-                      >
-                        <TierOreIcon tier="gold" />
-                        <span className="font-pixel text-[11px] sm:text-xs text-white mc-text-shadow leading-snug">
-                          {item.shortLabel}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#fff1b8] truncate max-w-full">
-                          {item.websiteLabel}
-                        </span>
-                        <span className="absolute bottom-1.5 right-2.5 font-pixel text-xs text-white mc-text-shadow">
-                          {item.stackCount}
-                        </span>
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+                    {SPONSORS.filter((sponsor) => sponsor.category === "cash").map(
+                      (sponsor) => (
+                        <SponsorSlot
+                          key={sponsor.id}
+                          sponsor={sponsor}
+                          onSelect={() => openSponsor(sponsor)}
+                        />
+                      ),
+                    )}
                   </div>
                 </div>
 
-                {/* TIER 2: SILVER SPONSORS — 4 larger symmetrical bays */}
-                <div className="mb-3">
-                  <span className="mb-1.5 block px-0.5 font-pixel text-[11px] sm:text-xs text-[#334155]">
-                    SILVER SPONSORS
-                  </span>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-                    {SILVER_SLOTS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => openSponsorLore(item)}
-                        className="relative flex h-[96px] sm:h-[112px] flex-col items-center justify-center gap-1.5 bg-[#8b8b8b] p-2.5 text-center shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] transition-colors hover:bg-[#9c9c9c] cursor-pointer"
-                      >
-                        <TierOreIcon tier="silver" />
-                        <span className="font-pixel text-[10px] sm:text-[11px] text-white mc-text-shadow leading-tight">
-                          {item.shortLabel}
-                        </span>
-                        <span className="absolute bottom-1 right-2 font-pixel text-[10px] text-white mc-text-shadow">
-                          {item.stackCount}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* TIER 3: BRONZE SPONSORS — 9 smaller symmetrical 1x1 chest row slots */}
                 <div>
-                  <span className="mb-1.5 block px-0.5 font-pixel text-[11px] sm:text-xs text-[#6d3816]">
-                    BRONZE SPONSORS
+                  <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#155e75] sm:text-xs">
+                    IN-KIND SPONSOR
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-9 sm:gap-1.5">
-                    {BRONZE_SLOTS.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => openSponsorLore(item)}
-                        aria-label={`${item.name} — ${item.tagline}`}
-                        title={`${item.name} — Click to inspect`}
-                        className="relative flex aspect-square flex-col items-center justify-center bg-[#8b8b8b] p-1 shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] transition-colors hover:bg-[#9c9c9c] cursor-pointer"
-                      >
-                        <TierOreIcon tier="bronze" index={idx} />
-                        <span className="mt-0.5 font-pixel text-[7px] text-[#f3f4f6] mc-text-shadow">
-                          {item.shortLabel}
-                        </span>
-                        <span className="absolute bottom-0.5 right-1 font-pixel text-[8px] text-white mc-text-shadow">
-                          {item.stackCount}
-                        </span>
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+                    {SPONSORS.filter((sponsor) => sponsor.category === "in-kind").map(
+                      (sponsor) => (
+                        <SponsorSlot
+                          key={sponsor.id}
+                          sponsor={sponsor}
+                          onSelect={() => openSponsor(sponsor)}
+                        />
+                      ),
+                    )}
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#514080] sm:text-xs">
+                    CONTRIBUTION DETAILS TO BE CONFIRMED
+                  </span>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+                    {SPONSORS.filter((sponsor) => sponsor.category === "unconfirmed").map(
+                      (sponsor) => (
+                        <SponsorSlot
+                          key={sponsor.id}
+                          sponsor={sponsor}
+                          onSelect={() => openSponsor(sponsor)}
+                        />
+                      ),
+                    )}
                   </div>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Interactive Xmas_Chest.gif Sprite: centered inside stage when closed, glides to bottom dock when open */}
           <motion.button
             type="button"
             onClick={toggleChest}
@@ -789,32 +468,27 @@ export function Sponsors() {
                 : { top: "44%", y: "-50%" }
             }
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-            title={
-              chestOpen
-                ? "Click to close sponsor chest"
-                : "Scroll down or click chest to open"
-            }
-            className="absolute left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer focus-visible:outline-none will-change-transform"
+            title={chestOpen ? "Close sponsor chest" : "Open sponsor chest"}
+            aria-label={chestOpen ? "Close sponsor chest" : "Open sponsor chest"}
+            className="absolute left-1/2 z-20 flex -translate-x-1/2 flex-col items-center focus-visible:outline-none"
           >
             <XmasChestSprite isOpen={chestOpen} />
             <motion.span
               animate={{ y: chestOpen ? 0 : 104 }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-[#ffdd59]/45 bg-[#161e2e]/90 px-3.5 py-1 font-pixel text-[10px] sm:text-[11px] tracking-wider text-[#ffdd59] shadow-lg"
+              className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-[#ffdd59]/45 bg-[#161e2e]/90 px-3.5 py-1 font-pixel text-[10px] tracking-wider text-[#ffdd59] shadow-lg sm:text-[11px]"
             >
               {!chestOpen && <ChevronDown className="size-3.5 shrink-0" />}
-              {chestOpen
-                ? "LOOT UNPACKED · SCROLL DOWN FOR PRIZES"
-                : "SCROLL DOWN OR CLICK CHEST TO OPEN"}
+              {chestOpen ? "SPONSORS REVEALED" : "CLICK TO VIEW SPONSORS"}
             </motion.span>
           </motion.button>
         </div>
+
       </div>
 
-      {/* Enchanted Item Lore Inspector Modal */}
       <AnimatePresence>
         {selectedSponsor && (
-          <SponsorLoreDialog
+          <SponsorDialog
             sponsor={selectedSponsor}
             onClose={() => {
               sound.playClick();

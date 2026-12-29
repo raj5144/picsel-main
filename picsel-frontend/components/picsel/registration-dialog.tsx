@@ -73,14 +73,16 @@ export function RegistrationDialog({ open, onClose, selectedTrack }: Registratio
 
             <div className="mb-5 flex items-center gap-2 text-[#ffdd59]">
               <CalendarDays aria-hidden="true" className="size-4" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em]">PICSEL 2026 · Registration</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em]">PICSEL · Registration</span>
             </div>
             <h2 id="registration-dialog-title" className="font-pixel text-lg leading-relaxed text-white sm:text-xl">
               Your next adventure starts here.
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/75">
-              PICSEL is planned for the first week of November 2026 at VESIT, Mumbai. The exact event date and
-              registration details will be announced soon.
+              PICSEL begins with an online preliminary selection round,
+              followed by two offline hackathon days at VESIT Campus, Mumbai.
+              The tentative dates are 5–6 February 2027; registration dates
+              and requirements have not been announced.
             </p>
 
             {selectedTrack && (
@@ -104,9 +106,9 @@ export function RegistrationDialog({ open, onClose, selectedTrack }: Registratio
               </a>
             ) : (
               <div className="mt-6 rounded-lg border border-[#ffdd59]/30 bg-[#ffdd59]/[0.07] p-4">
-                <p className="font-pixel text-[10px] leading-relaxed text-[#ffdd59]">REGISTRATION OPENS SOON</p>
+                <p className="font-pixel text-[10px] leading-relaxed text-[#ffdd59]">REGISTRATION DETAILS TO BE CONFIRMED</p>
                 <p className="mt-2 text-xs leading-5 text-white/70">
-                  The official sign-up link is not available yet. No personal details have been collected or sent.
+                  The official sign-up link is not available yet. Registration information will be shared when confirmed.
                 </p>
               </div>
             )}

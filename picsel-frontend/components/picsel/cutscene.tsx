@@ -25,26 +25,26 @@ interface SignMessage {
 const SIGN_MESSAGES: SignMessage[] = [
   {
     id: 0,
-    checkpoint: "01 · SPAWN",
-    shortLabel: "Spawn",
-    title: "Are you ready to explore new worlds?",
-    body: "Welcome to PICSEL 2026 — VESIT-MCA & SPICE’s inaugural flagship 24-hour hackathon at VESIT Campus, Mumbai.",
+    checkpoint: "01 · WELCOME",
+    shortLabel: "Welcome",
+    title: "Welcome to PICSEL.",
+    body: "A two-day, offline student hackathon hosted at VESIT Campus, Mumbai.",
     accent: "#8be23e",
   },
   {
     id: 1,
-    checkpoint: "02 · THE VISION",
-    shortLabel: "Vision",
-    title: "Flagship Engineering, Not Slide Decks.",
-    body: "Built for MCA and student innovators ready to leave passive theory behind, architect real systems, and ship live prototypes.",
+    checkpoint: "02 · TENTATIVE DATES",
+    shortLabel: "Format",
+    title: "Two days of offline building.",
+    body: "The tentative dates are Friday, 5 February and Saturday, 6 February 2027. These dates are not finalized.",
     accent: "#ffdd59",
   },
   {
     id: 2,
-    checkpoint: "03 · THE GATEWAYS",
-    shortLabel: "Gateways",
-    title: "Three Worlds Await Ahead.",
-    body: "Overworld (Real-World Impact), Nether (High-Stakes Systems), and The End (Frontier AI). Scroll once more to step into the Portal Sanctuary.",
+    checkpoint: "03 · EVENT DETAILS",
+    shortLabel: "Details",
+    title: "The detailed agenda is in development.",
+    body: "An online preliminary selection round comes first, followed by two offline hackathon days. The detailed schedule, judging criteria, and award format are being finalized.",
     accent: "#4dedf4",
   },
 ];
@@ -476,7 +476,7 @@ or                    #916d3d 75%, #916d3d 100%
                   onClick={handleJumpToWorlds}
                   className="mc-btn-dark inline-flex h-10 items-center gap-2 rounded px-4 font-pixel text-[9px] uppercase tracking-wider cursor-pointer sm:text-[10px]"
                 >
-                  <span>Problem Statements</span>
+                  <span>Challenge Tracks</span>
                   <ArrowRight aria-hidden="true" className="size-3.5" />
                 </button>
               </div>

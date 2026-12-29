@@ -81,8 +81,8 @@ const REALM_PINS: RealmPin[] = [
     kind: 'spawn',
   },
   {
-    name: 'Prizes',
-    fullName: 'Diamond Vault · Prize Pool',
+    name: 'Awards & Judging',
+    fullName: 'Awards · Judging details to be announced',
     sector: 'Sector 04',
     href: '#prizes',
     x: '82%',
@@ -102,7 +102,7 @@ const REALM_PINS: RealmPin[] = [
   },
   {
     name: 'Timeline',
-    fullName: '24-Hour Expedition · Timeline',
+    fullName: 'Online Preliminary Round + Two Offline Days · Tentative Dates',
     sector: 'Sector 05',
     href: '#timeline',
     x: '50%',
@@ -266,7 +266,7 @@ export function MapModal({ open, onClose, onTeleportToWorld }: MapModalProps) {
                 CARTOGRAPHY TABLE · REALM MAP
               </h2>
               <p className="mt-1 font-mono text-[10px] text-[#d6be92]">
-                COORDS: 19.0459° N, 72.8890° E · VESIT CAMPUS, MUMBAI
+                VESIT CAMPUS · MUMBAI
               </p>
             </div>
           </div>

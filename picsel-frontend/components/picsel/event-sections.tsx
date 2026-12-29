@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Heart,
   Home,
+  MessageCircle,
   Sparkles,
   X,
 } from "lucide-react";
@@ -17,14 +18,7 @@ import { useEffect, useState } from "react";
 import { assetPath, COMMUNITY_URL, REGISTRATION_URL } from "@/lib/site";
 import { sound } from "@/lib/sound";
 import { DimensionParticles } from "./particles";
-
-const FIRST_WEEK_START = new Date("2026-11-01T00:00:00+05:30").getTime();
-const FIRST_WEEK_END = new Date("2026-11-08T00:00:00+05:30").getTime();
-
-interface CouncilOfficer {
-  name: string;
-  role: string;
-}
+import { scrollToSectionHref } from "./section-snap";
 
 interface VillageHouse {
   id: string;
@@ -34,9 +28,9 @@ interface VillageHouse {
   roleTag: string;
   accent: string;
   summary: string;
-  lead?: CouncilOfficer;
+  lead?: { name: string; role: string };
   members: string[];
-  seniorCouncil?: CouncilOfficer[];
+  seniorCouncil?: Array<{ name: string; role: string }>;
   fyCount?: number;
   box: { left: string; top: string; width: string; height: string };
   lights: ReadonlyArray<{ left: string; top: string; size: string; color: string }>;
@@ -168,7 +162,7 @@ interface GalleryFrame {
   alt: string;
   title: string;
   caption: string;
-  category: "preparation" | "event";
+  category: "theme" | "schedule";
   tag: string;
   accent: string;
 }
@@ -176,74 +170,65 @@ interface GalleryFrame {
 const GALLERY_FRAMES: GalleryFrame[] = [
   {
     src: assetPath("/picsel/clean-hub-portals.jpg"),
-    alt: "PICSEL preparation — world-building and theme blueprints",
-    title: "World Blueprints",
-    caption: "Preparation slot #1 · Drop behind-the-scenes planning & blueprint photos here.",
-    category: "preparation",
-    tag: "PREPARATION",
+    alt: "Minecraft-inspired illustrative artwork for PICSEL",
+    title: "PICSEL Visual Theme",
+    caption: "Illustrative artwork used for the hackathon's Minecraft-inspired visual theme.",
+    category: "theme",
+    tag: "THEME ART",
     accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/clean-overworld.jpg"),
-    alt: "PICSEL preparation — SPICE council sync and problem track curation",
-    title: "Council Strategy",
-    caption: "Preparation slot #2 · Drop council meetings, dry runs & track setup shots here.",
-    category: "preparation",
-    tag: "PREPARATION",
+    alt: "Minecraft-inspired landscape artwork for PICSEL",
+    title: "Two-Day Hackathon",
+    caption: "PICSEL is a two-day, offline student hackathon.",
+    category: "theme",
+    tag: "THEME ART",
     accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/scene-fireplace.jpg"),
-    alt: "PICSEL preparation — stage backdrops, kits, and goodies crafting",
-    title: "Loot & Stage Craft",
-    caption: "Preparation slot #3 · Drop swag packing, posters & stage craft photos here.",
-    category: "preparation",
-    tag: "PREPARATION",
+    alt: "Minecraft-inspired scene artwork for PICSEL",
+    title: "Challenge & Build",
+    caption: "Problem statements and challenge details are being finalized.",
+    category: "theme",
+    tag: "THEME ART",
     accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/scene-snow.jpg"),
-    alt: "PICSEL preparation — VESIT campus setup and technical checks",
-    title: "Campus Prep Night",
-    caption: "Preparation slot #4 · Drop venue setup, redstone wiring & rehearsal snapshots here.",
-    category: "preparation",
-    tag: "PREPARATION",
+    alt: "Minecraft-inspired night scene artwork for PICSEL",
+    title: "Event Artwork",
+    caption: "Illustrative artwork, not a photograph of the event venue.",
+    category: "theme",
+    tag: "THEME ART",
     accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/clean-nether.jpg"),
-    alt: "PICSEL event day — opening ceremony and problem release",
-    title: "Opening Ceremony",
-    caption: "Event slot #1 · Live snapshots from the November 2026 opening spawn ceremony.",
-    category: "event",
-    tag: "EVENT DAY",
+    alt: "Minecraft-inspired artwork representing the first day of PICSEL",
+    title: "Day 1 · Tentative",
+    caption: "Friday, 5 February 2027 (tentative). The detailed agenda is being finalized.",
+    category: "schedule",
+    tag: "DAY 1",
     accent: "#ffdd59",
   },
   {
     src: assetPath("/picsel/scene-mangrove.jpg"),
-    alt: "PICSEL event day — 24-hour coding sprint across squads",
-    title: "24H Build Sprint",
-    caption: "Event slot #2 · Builders locked in across the three worlds during sprint hours.",
-    category: "event",
-    tag: "EVENT DAY",
+    alt: "Minecraft-inspired artwork representing the second day of PICSEL",
+    title: "Day 2 · Tentative",
+    caption: "Saturday, 6 February 2027 (tentative). The detailed agenda is being finalized.",
+    category: "schedule",
+    tag: "DAY 2",
     accent: "#ffdd59",
   },
   {
     src: assetPath("/picsel/scene-beach.jpg"),
-    alt: "PICSEL event day — midnight mentor check-ins and campfire debug",
-    title: "Mentor Rounds",
-    caption: "Event slot #3 · Late-night judging feedback, coffee runs & team collaborations.",
-    category: "event",
-    tag: "EVENT DAY",
-    accent: "#ffdd59",
-  },
-  {
-    src: assetPath("/picsel/clean-the-end.jpg"),
-    alt: "PICSEL event day — final pitches, demos, and victory podium",
-    title: "Demos & Podium",
-    caption: "Event slot #4 · Grand finale pitches and winning squads taking the diamond crown.",
-    category: "event",
-    tag: "EVENT DAY",
+    alt: "Minecraft-inspired artwork representing the online preliminary round",
+    title: "Online Preliminary Round",
+    caption: "Participants submit a presentation and prototype for review; groups are shortlisted for the offline hackathon. Dates and instructions to be announced.",
+    category: "schedule",
+    tag: "ONLINE ROUND",
     accent: "#ffdd59",
   },
 ];
@@ -252,18 +237,28 @@ const ARCHIVE_LECTERNS = [
   {
     id: "first-sponsor",
     label: "Golden Lectern",
-    title: "Special Thanks · First Sponsor",
+    title: "Official Sponsors",
     accent: "#ffdd59",
     pages: [
       {
-        heading: "To Our First Sponsor",
-        body: "Reserved with gratitude for the very first guild partner stepping forward to back PICSEL 2026 and student builders at VESIT-MCA.",
-        footer: "Sponsor spotlight · Reveal coming soon",
+        heading: "Sooshmaps",
+        body: "PICSEL's first official sponsor, providing ₹15,000 in cash sponsorship.",
+        footer: "Official cash sponsorship",
       },
       {
-        heading: "Why It Matters",
-        body: "Your belief powers 24 hours of open building, late-night redstone debugging, mentorship, and student prototypes that outlive hackathon weekend.",
-        footer: "Quill Archive · Page 2 of 2",
+        heading: "Subodh Runwal Group",
+        body: "PICSEL's second official sponsor. Gold Sponsor; official cash sponsorship of ₹30,000.",
+        footer: "Gold Sponsor · Cash sponsorship",
+      },
+      {
+        heading: "MongoDB",
+        body: "Official in-kind sponsor: $500 worth of MongoDB Atlas credits, mentorship support, final-round judging participation, workshops for VESIT MCA students, and goodies (quantity to be confirmed).",
+        footer: "In-kind sponsorship",
+      },
+      {
+        heading: "Sushrut P",
+        body: "Silver Sponsor. Additional contribution details have not been confirmed.",
+        footer: "Silver Sponsor",
       },
     ],
   },
@@ -274,14 +269,14 @@ const ARCHIVE_LECTERNS = [
     accent: "#a5ed75",
     pages: [
       {
-        heading: "Built by Students, for Builders",
-        body: "SPICE and VESIT-MCA crafted PICSEL so every team—whether first-time freshman coder or seasoned systems hacker—has a world to explore.",
-        footer: "Organizing Committee · Chembur, Mumbai",
+        heading: "Two-Day Hackathon",
+        body: "PICSEL is an offline student hackathon. The detailed schedule is being finalized.",
+        footer: "Presented by VESIT-MCA and SPICE",
       },
       {
-        heading: "Three Worlds, One Idea",
-        body: "From grounded Overworld tools to resilient Nether architectures and bold End frontiers, thank you for bringing your curiosity to campus.",
-        footer: "Quill Archive · Page 2 of 2",
+        heading: "Tentative Dates",
+        body: "Friday, 5 February and Saturday, 6 February 2027. These dates are tentative and not finalized.",
+        footer: "VESIT Campus · Mumbai",
       },
     ],
   },
@@ -293,41 +288,19 @@ const ARCHIVE_LECTERNS = [
     pages: [
       {
         heading: "Notes From the Realm",
-        body: "Community shout-outs, alumni messages, and hacker memories from November 2026 will be inscribed right here in the Quill Archive.",
-        footer: "Open for community messages soon",
+        body: "Event highlights and community updates will be shared here when available.",
+        footer: "PICSEL community updates",
       },
       {
-        heading: "Leave Your Mark",
-        body: "Join the community guild once registration opens to share what you are excited to craft at PICSEL 2026!",
-        footer: "Quill Archive · Page 2 of 2",
+        heading: "Promotion",
+        body: "Promotion is planned ahead of the event through Instagram, email, banners, and PR. Sponsor exposure begins with the promotional campaign.",
+        footer: "Campaign details to be confirmed",
       },
     ],
   },
 ];
 
-function getCountdown(target: number, now: number) {
-  const totalSeconds = Math.max(0, Math.floor((target - now) / 1000));
-  return {
-    days: Math.floor(totalSeconds / 86400),
-    hours: Math.floor((totalSeconds % 86400) / 3600),
-    minutes: Math.floor((totalSeconds % 3600) / 60),
-  };
-}
-
 export function EventCountdown() {
-  const [now, setNow] = useState<number | null>(null);
-
-  useEffect(() => {
-    const update = () => setNow(Date.now());
-    update();
-    const interval = window.setInterval(update, 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const countdown = now === null ? null : getCountdown(FIRST_WEEK_START, now);
-  const weekIsUnderway =
-    now !== null && now >= FIRST_WEEK_START && now < FIRST_WEEK_END;
-
   return (
     <section
       id="event-countdown"
@@ -343,49 +316,35 @@ export function EventCountdown() {
           </span>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4ee85]">
-              The event window
+              Tentative dates
             </p>
             <h2 className="mt-1 font-pixel text-sm leading-relaxed text-white sm:text-base">
-              First week of November 2026
+              Two-day offline hackathon
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-white/75">
-              Exact event date to be announced · VESIT, Mumbai
+              Offline · VESIT Campus, Mumbai
             </p>
           </div>
         </div>
 
-        <div
-          className="flex items-center justify-center gap-3"
-          aria-live="polite"
-          aria-label="Countdown to the announced event week"
-        >
-          {weekIsUnderway ? (
-            <span className="rounded border border-[#77c73a]/45 bg-[#77c73a]/15 px-4 py-2.5 font-mono text-sm text-[#b4ee85]">
-              The event week is here
-            </span>
-          ) : (
-            <>
-              {[
-                { label: "Days", value: countdown?.days },
-                { label: "Hours", value: countdown?.hours },
-                { label: "Minutes", value: countdown?.minutes },
-              ].map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="min-w-[5rem] rounded border border-white/15 bg-[#151e2e]/85 px-3.5 py-2.5 text-center shadow-inner"
-                >
-                  <span className="block font-pixel text-lg sm:text-xl text-[#ffdd59]">
-                    {value === undefined
-                      ? "--"
-                      : String(value).padStart(2, "0")}
-                  </span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/75">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </>
-          )}
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" aria-label="Hackathon stages">
+          {[
+            ["Online round", "Preliminary review and shortlisting · date to be announced"],
+            ["Day 1 · Friday", "5 February 2027 · offline · tentative"],
+            ["Day 2 · Saturday", "6 February 2027 · offline · tentative"],
+          ].map(([day, date]) => (
+            <div
+              key={day}
+              className="rounded border border-white/15 bg-[#151e2e]/85 px-3 py-2.5 text-center shadow-inner"
+            >
+              <span className="block font-pixel text-[10px] text-[#ffdd59] sm:text-xs">
+                {day}
+              </span>
+              <span className="mt-1 block font-mono text-[9px] leading-snug text-white/75 sm:text-[10px]">
+                {date}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -396,25 +355,14 @@ interface AdventureCalloutProps {
   onOpenRegister: () => void;
 }
 
-function PixelWhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5 shrink-0">
-      <rect x="3" y="2" width="10" height="10" rx="1" fill="#25d366" stroke="#0b3d1e" strokeWidth="1.2" />
-      <path d="M4 12 L2 14.5 L6.5 12 Z" fill="#25d366" stroke="#0b3d1e" strokeWidth="1" />
-      <path d="M5.5 5.5 h1.5 v2 h2 v-1 h1.5 v3 h-3 l-2 -2 z" fill="#ffffff" />
-    </svg>
-  );
-}
-
 export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
-  const [beamMode, setBeamMode] = useState<"idle" | "register" | "whatsapp">("idle");
-  const [whatsappPendingNotice, setWhatsappPendingNotice] = useState(false);
+  const [beamMode, setBeamMode] = useState<
+    "idle" | "register" | "whatsapp"
+  >("idle");
+  const [inviteNoticeShown, setInviteNoticeShown] = useState(false);
 
-  const beamColor = beamMode === "whatsapp" ? "#25d366" : "#4dedf4";
-  const beamGlow =
-    beamMode === "whatsapp"
-      ? "rgba(37, 211, 102, 0.35)"
-      : "rgba(77, 237, 244, 0.32)";
+  const beamColor = "#4dedf4";
+  const beamGlow = "rgba(77, 237, 244, 0.32)";
 
   return (
     <section
@@ -429,17 +377,17 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
           <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/25 bg-[#101826]/90 px-3.5 py-1 backdrop-blur-sm">
             <Sparkles className="size-3.5 text-[#4dedf4]" />
             <span className="font-pixel text-[11px] uppercase tracking-widest text-[#4dedf4]">
-              SECTOR 08 · SPAWN BEACON &amp; GUILD
+              EVENT INFORMATION
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
-            ENTER THE REALM
+            JOIN PICSEL
           </h2>
         </header>
 
-        {/* Symmetrical 3-Part Layout: Register Card · Center Beacon Altar · WhatsApp Guild Card */}
+        {/* Symmetrical 3-Part Layout: Participation · Beacon · Event Format */}
         <div className="my-auto grid w-full max-w-7xl items-stretch gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-16 xl:gap-20">
-          {/* LEFT CARD: Hackathon Registration */}
+          {/* LEFT CARD: Participation Information */}
           <div
             onMouseEnter={() => setBeamMode("register")}
             onMouseLeave={() => setBeamMode("idle")}
@@ -448,32 +396,36 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
             <div>
               <div className="mb-4 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded border border-[#4dedf4]/40 bg-[#4dedf4]/12 px-2.5 py-1 font-pixel text-[9px] tracking-wider text-[#4dedf4]">
-                  TEAM REGISTRATION
+                  PARTICIPATION
                 </span>
                 <span className="rounded border border-white/20 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#a5ed75]">
-                  {REGISTRATION_URL ? "PORTAL LIVE" : "BEACON READY"}
+                  {REGISTRATION_URL ? "PORTAL LIVE" : "DETAILS TO BE CONFIRMED"}
                 </span>
               </div>
 
               <h3 className="font-pixel text-base sm:text-lg leading-snug text-white mc-text-shadow">
-                Register Your Squad
+                Two-day student hackathon
               </h3>
               <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/80">
-                Claim your server slot for 24 hours of building across the Overworld, Nether, and The End.
+                PICSEL is an offline event at VESIT Campus, Mumbai. Dates are Friday, 5 February and Saturday, 6 February 2027 (tentative).
               </p>
 
               <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 font-sans text-xs sm:text-sm text-white/85">
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
-                  <span>Team Size: 2 to 4 Builders</span>
+                  <span>Eligibility: VESIT B.E., MCA, and M.Tech students</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
-                  <span>Zero Entry Fee · Meals &amp; Wi-Fi Included</span>
+                  <span>First year through final year</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
-                  <span>Venue: VESIT Campus, Chembur, Mumbai</span>
+                  <span>Expected participation: 1,000–1,500 (estimate)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
+                  <span>Expected team size: mostly 3 participants</span>
                 </li>
               </ul>
             </div>
@@ -490,12 +442,12 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                 className="mc-btn-wood inline-flex w-full items-center justify-center gap-2 rounded px-5 py-3 font-pixel text-xs uppercase tracking-wider"
               >
                 <Sparkles aria-hidden="true" className="size-4 text-[#4dedf4]" />
-                <span>Register Squad</span>
+                <span>Registration details</span>
                 <ArrowRight aria-hidden="true" className="size-4" />
               </button>
               {!REGISTRATION_URL && (
                 <p className="mt-2 text-center font-mono text-[10px] text-white/55">
-                  Official sign-up portal drops soon · click to preview notice
+                  Registration dates and requirements will be announced.
                 </p>
               )}
             </div>
@@ -508,11 +460,7 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
               onClick={() => {
                 sound.playXpOrb();
                 setBeamMode((prev) =>
-                  prev === "register"
-                    ? "whatsapp"
-                    : prev === "whatsapp"
-                      ? "idle"
-                      : "register",
+                  prev === "register" ? "idle" : "register",
                 );
               }}
               aria-label="Toggle Spawn Beacon beam mode"
@@ -547,10 +495,7 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                     backgroundPosition: "center bottom",
                     backgroundSize: "100% auto",
                     imageRendering: "pixelated",
-                    filter:
-                      beamMode === "whatsapp"
-                        ? "hue-rotate(-52deg) saturate(1.45) brightness(1.06)"
-                        : undefined,
+                    filter: undefined,
                     maskImage:
                       "linear-gradient(to top, #000 0%, #000 58%, rgba(0,0,0,0.4) 88%, rgba(0,0,0,0.12) 100%)",
                     WebkitMaskImage:
@@ -565,9 +510,7 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                   draggable={false}
                   className="relative z-10 h-full w-full object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.82)] [image-rendering:pixelated] select-none transition-all duration-300"
                   style={
-                    beamMode === "whatsapp"
-                      ? { filter: "drop-shadow(0 0 18px rgba(37,211,102,0.42))" }
-                      : undefined
+                    undefined
                   }
                 />
               </div>
@@ -581,25 +524,25 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                   className="size-2 rounded-full"
                   style={{ backgroundColor: beamColor }}
                 />
-                {beamMode === "whatsapp"
-                  ? "BEACON: GUILD"
-                  : beamMode === "register"
-                    ? "BEACON: PORTAL"
+                {beamMode === "register"
+                  ? "BEACON: PORTAL"
+                  : beamMode === "whatsapp"
+                    ? "BEACON: WHATSAPP"
                     : "CLICK BEACON"}
               </span>
             </button>
           </div>
 
-          {/* RIGHT CARD: Official WhatsApp Community Group */}
+          {/* RIGHT CARD: WhatsApp Community Invite */}
           <div
             onMouseEnter={() => setBeamMode("whatsapp")}
             onMouseLeave={() => setBeamMode("idle")}
-            className="flex flex-col justify-between rounded-xl mc-panel border-2 border-[#25d366]/55 bg-[#0f1d18]/92 p-6 shadow-2xl backdrop-blur-md transition-colors hover:border-[#25d366] sm:p-7"
+            className="flex flex-col justify-between rounded-xl mc-panel border-2 border-[#25d366]/55 bg-[#102018]/92 p-6 shadow-2xl backdrop-blur-md transition-colors hover:border-[#25d366] sm:p-7"
           >
             <div>
               <div className="mb-4 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded border border-[#25d366]/45 bg-[#25d366]/15 px-2.5 py-1 font-pixel text-[9px] tracking-wider text-[#55ff55]">
-                  <PixelWhatsAppIcon />
+                  <MessageCircle aria-hidden="true" className="size-3.5" />
                   WHATSAPP GUILD
                 </span>
                 <span className="rounded border border-white/20 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#ffdd59]">
@@ -611,21 +554,21 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                 Join the WhatsApp Group
               </h3>
               <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/80">
-                Connect directly with fellow builders, find teammates, and get instant event updates from SPICE organizers.
+                Connect with fellow participants, find teammates, and get PICSEL updates from the organizers.
               </p>
 
               <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 font-sans text-xs sm:text-sm text-white/85">
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
-                  <span>Find Teammates &amp; Form Your Party</span>
+                  <span>Find teammates and connect</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
-                  <span>Live Problem Statement &amp; Date Drops</span>
+                  <span>Follow PICSEL announcements</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
-                  <span>Direct Organizer &amp; Mentor Broadcasts</span>
+                  <span>Receive organizer updates</span>
                 </li>
               </ul>
             </div>
@@ -641,7 +584,7 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                   onClick={() => sound.playLevelUp()}
                   className="inline-flex w-full items-center justify-center gap-2 rounded border-2 border-[#0e4220] bg-gradient-to-b from-[#25d366] to-[#179b47] px-5 py-3 font-pixel text-xs uppercase tracking-wider text-white shadow-[inset_2px_2px_0_rgba(255,255,255,0.35),inset_-2px_-2px_0_rgba(0,0,0,0.35),0_4px_0_#0e4220] transition-all hover:brightness-110 active:translate-y-0.5"
                 >
-                  <PixelWhatsAppIcon />
+                  <MessageCircle aria-hidden="true" className="size-4" />
                   <span>Join WhatsApp Group</span>
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </a>
@@ -653,22 +596,21 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                   onClick={() => {
                     sound.playClick();
                     setBeamMode("whatsapp");
-                    setWhatsappPendingNotice((prev) => !prev);
+                    setInviteNoticeShown(true);
                   }}
                   className="inline-flex w-full items-center justify-center gap-2 rounded border-2 border-[#0e4220] bg-gradient-to-b from-[#25d366] to-[#179b47] px-5 py-3 font-pixel text-xs uppercase tracking-wider text-white shadow-[inset_2px_2px_0_rgba(255,255,255,0.35),inset_-2px_-2px_0_rgba(0,0,0,0.35),0_4px_0_#0e4220] transition-all hover:brightness-110 active:translate-y-0.5"
                 >
-                  <PixelWhatsAppIcon />
+                  <MessageCircle aria-hidden="true" className="size-4" />
                   <span>Join WhatsApp Group</span>
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </button>
               )}
-
               <p className="mt-2 text-center font-mono text-[10px] text-white/55">
                 {COMMUNITY_URL
-                  ? "Opens official PICSEL WhatsApp invite"
-                  : whatsappPendingNotice
-                    ? "Invite link drops soon — register squad above to stay in the loop!"
-                    : "WhatsApp group invite opening with registrations"}
+                  ? "Opens the official PICSEL WhatsApp invite"
+                  : inviteNoticeShown
+                    ? "The WhatsApp invite will be shared when available."
+                    : "WhatsApp group invite details will be shared when available."}
               </p>
             </div>
           </div>
@@ -835,23 +777,6 @@ function VillageTeamCard({ house }: { house: VillageHouse }) {
         </div>
       )}
 
-      {/* Crew Members */}
-      <div className="mt-2.5 space-y-1.5 border-t border-white/10 pt-2">
-        <span className="block font-pixel text-[8px] uppercase tracking-wider text-white/55">
-          TEAM MEMBERS
-        </span>
-        {house.members.map((member, idx) => (
-          <div
-            key={member}
-            className="flex items-center gap-2.5 rounded-md border border-white/10 bg-[#141c2b]/85 px-2.5 py-1.5"
-          >
-            <PixelMemberHead accent={house.accent} index={idx + 1} />
-            <span className="font-mono text-xs text-white/80">
-              {member}
-            </span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -871,7 +796,7 @@ export function MeetTheTeam() {
       <div className="pointer-events-none absolute inset-0">
         <Image
           src={assetPath("/picsel/spice-village.jpg")}
-          alt="Aerial drone view of the PICSEL SPICE village with central Council Hall and five team houses"
+          alt="Aerial view of PICSEL's SPICE village with a central Council Hall and five team houses"
           fill
           sizes="100vw"
           className="object-cover object-center"
@@ -1090,7 +1015,7 @@ export function MeetTheTeam() {
 }
 
 export function EventGallery() {
-  const [filter, setFilter] = useState<"all" | "preparation" | "event">("all");
+  const [filter, setFilter] = useState<"all" | "theme" | "schedule">("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const visibleFrames =
     filter === "all"
@@ -1121,20 +1046,20 @@ export function EventGallery() {
   }, [lightboxIndex, visibleFrames.length]);
 
   const filterTabs: Array<{
-    id: "all" | "preparation" | "event";
+    id: "all" | "theme" | "schedule";
     label: string;
     count: number;
   }> = [
     { id: "all", label: "ALL WALL FRAMES", count: GALLERY_FRAMES.length },
     {
-      id: "preparation",
-      label: "PREPARATION",
-      count: GALLERY_FRAMES.filter((f) => f.category === "preparation").length,
+      id: "theme",
+      label: "THEME ART",
+      count: GALLERY_FRAMES.filter((f) => f.category === "theme").length,
     },
     {
-      id: "event",
-      label: "EVENT DAY",
-      count: GALLERY_FRAMES.filter((f) => f.category === "event").length,
+      id: "schedule",
+      label: "SCHEDULE",
+      count: GALLERY_FRAMES.filter((f) => f.category === "schedule").length,
     },
   ];
 
@@ -1244,7 +1169,7 @@ export function EventGallery() {
                     className="shrink-0 font-mono text-[8px] font-semibold uppercase tracking-wider"
                     style={{ color: photo.accent }}
                   >
-                    {photo.category === "preparation" ? "PREP" : "EVENT"}
+                    {photo.category === "theme" ? "ART" : "DAY"}
                   </span>
                 </div>
               </div>
@@ -1255,8 +1180,7 @@ export function EventGallery() {
 
       {/* Floor Legend Hint */}
       <p className="relative z-10 mx-auto text-center font-mono text-[10px] tracking-wider text-white/65 drop-shadow">
-        CLICK ANY OAK PAINTING TO INSPECT · SWAP PREVIEW SLOTS WITH REAL EVENT
-        PHOTOS WHEN NOVEMBER 2026 ARRIVES
+        CLICK ANY OAK PAINTING TO INSPECT · MINECRAFT-INSPIRED ARTWORK · NOT EVENT PHOTOGRAPHS
       </p>
 
       {/* Lightbox Modal */}

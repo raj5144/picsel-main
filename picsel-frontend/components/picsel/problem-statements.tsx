@@ -67,7 +67,7 @@ export function ProblemStatements({
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
-            PROBLEM STATEMENTS
+            CHALLENGE DETAILS
           </h2>
         </div>
 
@@ -176,26 +176,19 @@ export function ProblemStatements({
         {/* Problem Statement Track Cards Grid (fixed desktop card height across all 3 worlds) */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {currentWorldData.tracks.map((track) => {
-            const difficultyBadge =
-              track.difficulty === 'Normal'
-                ? 'bg-[#5da433]/20 text-[#77c73a] border-[#5da433]'
-                : track.difficulty === 'Hard'
-                ? 'bg-[#ffaa00]/20 text-[#ffaa00] border-[#ffaa00]'
-                : 'bg-[#ff4757]/20 text-[#ff4757] border-[#ff4757]'
-
             return (
               <div
                 key={track.code}
                 className="group relative rounded-xl mc-panel px-5 py-5 sm:px-6 sm:py-5 flex flex-col justify-between lg:h-[340px] transition-colors hover:border-white/40 shadow-xl"
               >
                 <div>
-                  {/* Top Bar: Code & Difficulty */}
+                  {/* Top Bar: Selection stage and information status */}
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-pixel text-[11px] text-[#ffdd59] tracking-wider px-2.5 py-0.5 rounded bg-[#161e2e]/85 border border-white/15">
-                      {track.code}
+                      CHALLENGE DETAILS
                     </span>
-                    <span className={`font-pixel text-[10px] tracking-wider px-2 py-0.5 rounded border ${difficultyBadge}`}>
-                      {track.difficulty.toUpperCase()}
+                    <span className="font-pixel text-[10px] tracking-wider px-2 py-0.5 rounded border border-white/20 bg-white/10 text-white/75">
+                      DETAILS TBA
                     </span>
                   </div>
 
@@ -242,7 +235,7 @@ export function ProblemStatements({
                     onClick={() => handleOpenDossier(track)}
                     className="w-full mc-btn-stone py-2 px-4 rounded font-pixel text-[11px] tracking-wider flex items-center justify-center gap-2 group-hover:mc-btn-wood cursor-pointer"
                   >
-                    <span>READ FULL STATEMENT</span>
+                    <span>VIEW CHALLENGE DETAILS</span>
                     <ChevronRight className="size-3.5" />
                   </button>
                 </div>
@@ -289,7 +282,7 @@ export function ProblemStatements({
                   {activeDossier.code}
                 </span>
                 <span className="font-pixel text-xs uppercase text-white/60">
-                  FULL PROBLEM STATEMENT · {activeDossier.category}
+                  PICSEL CHALLENGE DETAILS · {activeDossier.category}
                 </span>
               </div>
 
@@ -304,7 +297,7 @@ export function ProblemStatements({
               {/* Detailed Directives */}
               <div className="mb-6">
                 <h4 className="font-pixel text-xs text-[#77c73a] uppercase tracking-wider mb-3">
-                  MISSION DIRECTIVES & KEY BENCHMARKS
+                  EVENT INFORMATION
                 </h4>
                 <ul className="space-y-2.5">
                   {activeDossier.bullets.map((b, i) => (
@@ -316,11 +309,11 @@ export function ProblemStatements({
                 </ul>
               </div>
 
-              {/* Recommended Armory (Tech Stack) */}
+              {/* Track information */}
               <div className="mb-8">
                 <h4 className="font-pixel text-xs text-[#ffaa00] uppercase tracking-wider mb-3 flex items-center gap-2">
                   <Code2 className="size-4" />
-                  <span>RECOMMENDED ARMORY & TECH STACK</span>
+                  <span>TRACK DETAILS</span>
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeDossier.techFocus.map((tech) => (
@@ -355,7 +348,7 @@ export function ProblemStatements({
                   }}
                   className="w-full sm:w-auto mc-btn-wood py-2.5 px-6 rounded font-pixel text-xs tracking-wider flex items-center justify-center gap-2"
                 >
-                  <span>ACCEPT QUEST</span>
+                  <span>REGISTRATION DETAILS</span>
                   <ArrowRight className="size-4" />
                 </button>
               </div>

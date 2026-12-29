@@ -3,13 +3,13 @@ import { assetPath } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'PICSEL — Three Worlds. One Big Idea. | VESIT-MCA Hackathon',
+  title: 'PICSEL — Two-Day Student Hackathon | VESIT-MCA & SPICE',
   description:
-    'PICSEL is an original Minecraft-themed student hackathon platform presented by VESIT-MCA and SPICE. Explore Overworld challenges, forge solutions in the Nether, and innovate beyond boundaries in The End.',
+    'PICSEL is a two-day, offline student hackathon at VESIT Campus, Mumbai. Dates: 5–6 February 2027 (tentative).',
   generator: 'PICSEL Engine',
   openGraph: {
-    title: 'PICSEL — Three Worlds. One Big Idea.',
-    description: 'Explore Overworld, build in the Nether, and innovate in The End. An epic Minecraft-themed hackathon at VESIT.',
+    title: 'PICSEL — Two-Day Student Hackathon',
+    description: 'An offline student hackathon at VESIT Campus, Mumbai. Dates: 5–6 February 2027 (tentative).',
     type: 'website',
   },
   icons: {

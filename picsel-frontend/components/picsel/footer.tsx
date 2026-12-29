@@ -56,9 +56,8 @@ export function Footer() {
             </div>
 
             <p className="text-white/70 font-sans text-xs sm:text-sm leading-relaxed max-w-md mt-2">
-              <strong className="text-white">PICSEL</strong> is an original Minecraft-themed hackathon platform
-              conceived and hosted by the Department of MCA at VESIT, in collaboration with the SPICE student
-              enhancement forum.
+              <strong className="text-white">PICSEL</strong> is a student hackathon
+              presented by VESIT-MCA and SPICE.
             </p>
 
             {/* Fun Minecraft Game Death Message Easter Egg */}
@@ -100,20 +99,25 @@ export function Footer() {
           {/* Right Column: Guild Channels & Coordinates */}
           <div className="lg:col-span-4 flex flex-col gap-3">
             <p className="font-pixel text-xs text-[#ffdd59] uppercase tracking-wider mb-1">
-              COMMUNITY GUILDS
+              EVENT &amp; CONTACT
             </p>
             <ul className="space-y-2 text-xs font-mono">
               <li className="flex items-center justify-between p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-white/80">Instagram:</span>
-                <span className="text-[#ffdd59]">@spice_vesit</span>
+                <span className="text-white/80">Venue:</span>
+                <span className="text-white/60">{SITE_CONFIG.location}</span>
               </li>
-              <li className="flex items-center justify-between p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-white/80">Campus Location:</span>
-                <span className="text-white/60">VESIT, Chembur, Mumbai</span>
+              <li className="flex items-center justify-between gap-3 p-2 rounded bg-black/40 border border-white/5">
+                <span className="shrink-0 text-white/80">Dates:</span>
+                <span className="text-right text-white/60">{SITE_CONFIG.dates}</span>
               </li>
-              <li className="flex items-center justify-between p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-white/80">Coordinates:</span>
-                <span className="text-[#4dedf4]">19.0459° N, 72.8890° E</span>
+              <li className="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-black/40 border border-white/5">
+                <span className="text-white/80">Sponsorship:</span>
+                <a
+                  href="mailto:spice.mca@ves.ac.in"
+                  className="text-[#4dedf4] hover:text-white"
+                >
+                  spice.mca@ves.ac.in
+                </a>
               </li>
             </ul>
 
@@ -131,7 +135,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
           <p>
-            © 2026 PICSEL · VESIT-MCA & SPICE. Crafted with{' '}
+            © PICSEL · VESIT-MCA & SPICE. Crafted with{' '}
             <Heart className="size-3.5 inline text-red-500 fill-red-500" /> for student builders.
           </p>
           <p className="text-[10px] text-white/40">

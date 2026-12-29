@@ -23,28 +23,28 @@ interface CraftingItem {
 
 const INGREDIENTS: CraftingItem[] = [
   {
-    id: "coffee",
-    name: "Redstone Coffee",
-    icon: "☕",
-    desc: "Fuel for midnight sprints",
+    id: "event",
+    name: "Two-Day Event",
+    icon: "📅",
+    desc: "Offline at VESIT Campus, Mumbai",
   },
   {
-    id: "laptop",
-    name: "Dev Terminal",
-    icon: "💻",
-    desc: "Code editor & compiler",
+    id: "project",
+    name: "Challenge Details",
+    icon: "🤖",
+    desc: "Problem statements are being finalized",
   },
   {
-    id: "idea",
-    name: "Curious Idea",
-    icon: "💡",
-    desc: "Doubting the default",
+    id: "mystery",
+    name: "Tentative Dates",
+    icon: "🗓️",
+    desc: "5–6 February 2027 · dates are tentative",
   },
   {
-    id: "squad",
-    name: "Party / Squad",
-    icon: "🤝",
-    desc: "2-4 dedicated builders",
+    id: "finals",
+    name: "VESIT Students",
+    icon: "👥",
+    desc: "B.E., MCA, and M.Tech · first through final year",
   },
 ];
 
@@ -134,19 +134,16 @@ export function About() {
                 From Raw Blocks to Working Reality.
               </h3>
               <p className="text-white/85 font-sans text-sm sm:text-[15px] leading-relaxed mb-3">
-                Minecraft taught an entire generation of problem-solvers that
-                you don&apos;t wait for solutions to be given to you. With basic
-                dirt and redstone, hackers built 8-bit computers, automated
-                farms, and colossal worlds.
+                PICSEL is a two-day, offline student hackathon hosted at
+                VESIT Campus in Mumbai.
               </p>
               <p className="text-white/85 font-sans text-sm sm:text-[15px] leading-relaxed">
                 <span className="text-[#ffdd59] font-semibold font-pixel text-xs">
                   PICSEL
                 </span>{" "}
-                takes that exact ethos out of the sandbox and into software
-                engineering. Over a 24-hour sprint at the VESIT campus, students
-                trade passive theories for working prototypes across three
-                distinct dimensional tracks.
+                The dates are Friday, 5 February and Saturday, 6 February 2027,
+                and remain tentative. The detailed schedule, problem statements,
+                judging criteria, and award format are being finalized.
               </p>
             </div>
 
@@ -154,40 +151,37 @@ export function About() {
             <div className="grid sm:grid-cols-3 gap-4 flex-1">
               <div className="p-4 sm:p-5 rounded-lg bg-[#202d1b]/90 border border-[#77c73a]/55 flex flex-col">
                 <div className="font-pixel text-[11px] text-[#8ce04a] mb-1.5">
-                  01 · OVERWORLD
+                  ONLINE ROUND
                 </div>
                 <h4 className="font-pixel text-xs sm:text-sm text-white mb-2">
-                  GATHER
+                  SHORTLIST
                 </h4>
                 <p className="text-white/85 text-xs sm:text-[13px] font-sans leading-relaxed">
-                  Spot persistent daily frictions, campus roadblocks, and
-                  community challenges.
+                  Submit a presentation and prototype online for preliminary review and shortlisting.
                 </p>
               </div>
 
               <div className="p-4 sm:p-5 rounded-lg bg-[#331b17]/90 border border-[#ff7043]/55 flex flex-col">
                 <div className="font-pixel text-[11px] text-[#ff7c52] mb-1.5">
-                  02 · NETHER
+                  DAY 1 · OFFLINE
                 </div>
                 <h4 className="font-pixel text-xs sm:text-sm text-white mb-2">
-                  FORGE
+                  BUILD
                 </h4>
                 <p className="text-white/85 text-xs sm:text-[13px] font-sans leading-relaxed">
-                  Test under extreme heat. Architect resilient cybersecurity,
-                  fintech, and distributed stacks.
+                  The offline hackathon begins at 9:00 AM, followed by progress checks, evaluations, and project submission.
                 </p>
               </div>
 
               <div className="p-4 sm:p-5 rounded-lg bg-[#27183c]/90 border border-[#c084fc]/55 flex flex-col">
                 <div className="font-pixel text-[11px] text-[#cfa0ff] mb-1.5">
-                  03 · THE END
+                  DAY 2 · OFFLINE
                 </div>
                 <h4 className="font-pixel text-xs sm:text-sm text-white mb-2">
-                  CONQUER
+                  CHALLENGE
                 </h4>
                 <p className="text-white/85 text-xs sm:text-[13px] font-sans leading-relaxed">
-                  Slay the impossible with multi-agent AI swarms, WebGPU spatial
-                  interfaces, and pitch to victory.
+                  Mystery element challenge, final evaluation, and further shortlisting.
                 </p>
               </div>
             </div>
@@ -256,7 +250,7 @@ export function About() {
                   <button
                     type="button"
                     onClick={handleCraft}
-                    title="Craft PICSEL Trophy"
+                    title="View PICSEL schedule"
                     className={`size-22 sm:size-24 rounded-lg flex flex-col items-center justify-center border-2 transition-all cursor-pointer ${
                       crafted
                         ? "bg-[#362c0b] border-[#ffdd59] shadow-[0_0_20px_#ffdd59]"
@@ -265,7 +259,7 @@ export function About() {
                   >
                     <span className="text-4xl">🏆</span>
                     <span className="font-pixel text-[10px] text-[#ffdd59] mt-1.5 text-center">
-                      {crafted ? "ENCHANTED!" : "CRAFT!"}
+                      {crafted ? "READY!" : "VIEW"}
                     </span>
                   </button>
                 </div>
@@ -279,7 +273,7 @@ export function About() {
                   className="w-full mc-btn-wood py-3.5 rounded font-pixel text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="size-4 text-[#ffdd59]" />
-                  <span>FORGE CHAMPION RECIPE</span>
+                  <span>EXPLORE THE HACKATHON FORMAT</span>
                 </button>
 
                 {crafted && (
@@ -288,8 +282,7 @@ export function About() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-3 font-pixel text-[11px] text-[#55ff55] mc-text-shadow"
                   >
-                    ✨ RECIPE UNLOCKED: Curiosity + Code + Coffee = PICSEL
-                    Victory!
+                    ✨ PICSEL: Online shortlisting · two offline hackathon days
                   </motion.p>
                 )}
               </div>

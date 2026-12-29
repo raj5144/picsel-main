@@ -43,10 +43,10 @@ interface HeroPortalsProps {
 type PlayableWorld = "overworld" | "nether" | "the-end";
 
 const SPLASH_TEXTS = [
-  "24-Hour MCA Sprint!",
-  "VESIT × SPICE 2026!",
-  "Build Beyond Blocks!",
-  "No Slides. Ship Code!",
+  "Two Days. One Big Idea.",
+  "VESIT-MCA × SPICE",
+  "Offline Student Hackathon.",
+  "PICSEL Hackathon",
 ];
 
 const WORLD_TRANSITIONS: Record<
@@ -755,7 +755,7 @@ export function HeroPortals({
                   {/* Bottom HUD: Edition Label + Worlds Explored XP Tracker */}
                   <div className="w-full max-w-md flex items-center justify-between gap-2 pt-0.5">
                     <span className="hidden sm:inline font-mono text-[10px] text-white/65 mc-text-shadow">
-                      PICSEL 2026 · Edition 1.0
+                      PICSEL · TWO-DAY STUDENT HACKATHON
                     </span>
                     <div className="ml-auto flex items-center gap-2 bg-black/80 backdrop-blur-md px-3 py-1 rounded border border-white/15 shadow-md">
                       <span className="font-pixel text-[9px] text-white">
@@ -877,7 +877,7 @@ export function HeroPortals({
                       onClick={() => openWorldSlate("overworld")}
                       className="mt-1 mc-btn-wood py-3 px-6 rounded font-pixel text-xs sm:text-sm tracking-wider flex items-center gap-2.5 cursor-pointer shadow-xl"
                     >
-                      <span>VIEW FULL PROBLEM STATEMENT</span>
+                      <span>VIEW CHALLENGE DETAILS</span>
                       <ArrowRight className="size-4" />
                     </button>
                   </div>
@@ -987,7 +987,7 @@ export function HeroPortals({
                       onClick={() => openWorldSlate("nether")}
                       className="mt-1 mc-btn-wood py-3 px-6 rounded font-pixel text-xs sm:text-sm tracking-wider flex items-center gap-2.5 cursor-pointer shadow-xl"
                     >
-                      <span>VIEW PROBLEM STATEMENT</span>
+                      <span>VIEW CHALLENGE DETAILS</span>
                       <ArrowRight className="size-4" />
                     </button>
                   </div>
@@ -1095,7 +1095,7 @@ export function HeroPortals({
                       onClick={() => openWorldSlate("the-end")}
                       className="mt-1 mc-btn-dark border-[#9c38cf]/60 py-3 px-6 rounded font-pixel text-xs sm:text-sm tracking-wider flex items-center gap-2.5 cursor-pointer shadow-xl"
                     >
-                      <span>VIEW PROBLEM STATEMENT</span>
+                      <span>VIEW CHALLENGE DETAILS</span>
                       <ArrowRight className="size-4" />
                     </button>
                   </div>
@@ -1213,7 +1213,7 @@ export function HeroPortals({
               </div>
 
               <p className="font-mono text-[11px] uppercase tracking-wider text-white/55">
-                {activeSlateTrack.category} · {activeSlateTrack.difficulty}
+                {activeSlateTrack.category}
               </p>
               <h3
                 id="world-slate-title"

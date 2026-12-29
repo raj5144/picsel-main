@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { Award, Crown, Gift, RotateCcw, Sparkles, Trophy } from 'lucide-react'
+import { Award, Gift, RotateCcw, Sparkles, Trophy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { assetPath, PRIZES, SPECIAL_BOUNTIES } from '@/lib/site'
 import { sound } from '@/lib/sound'
@@ -24,11 +24,6 @@ const DEEPSLATE_CHIPS = [
   { x: -18, y: 74, color: '#454b54', delay: 0.05 },
   { x: 22, y: 62, color: '#2c3037', delay: 0.01 },
 ]
-
-const podiumPool = PRIZES.reduce(
-  (total, prize) => total + Number(prize.reward.replace(/[^\d]/g, '')),
-  0,
-)
 
 function DiamondOreBlock({ hitCount }: { hitCount: number }) {
   return (
@@ -133,7 +128,7 @@ export function Prizes() {
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
-            PRIZE POOL &amp; BOUNTIES
+            AWARDS &amp; JUDGING DETAILS
           </h2>
         </header>
 
@@ -305,10 +300,10 @@ export function Prizes() {
                   </div>
                   <div>
                     <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#4dedf4]">
-                      Diamonds Extracted · Vault Unlocked
+                      DETAILS IN PROGRESS
                     </span>
                     <p className="font-pixel text-lg sm:text-2xl text-[#55ff55] mc-text-shadow">
-                      ₹{podiumPool.toLocaleString('en-IN')}+ Podium + ₹15,000+ Bounties
+                      Final details to be announced
                     </p>
                   </div>
                 </div>
@@ -323,38 +318,26 @@ export function Prizes() {
                 </button>
               </div>
 
-              {/* 3 Symmetrical Podium Cards */}
+              {/* Status cards for details still being finalized */}
               <div className="mb-5 grid items-stretch gap-4 md:grid-cols-3 md:gap-5">
                 {PRIZES.map((prize) => {
-                  const isFirst = prize.rank === '01'
                   return (
                     <div
                       key={prize.rank}
-                      className={`relative flex flex-col justify-between rounded-xl mc-panel p-5 border-2 shadow-xl ${
-                        isFirst
-                          ? 'border-[#4dedf4] bg-[#0c1a24] shadow-[0_0_28px_rgba(77,237,244,0.22)]'
-                          : prize.rank === '02'
-                            ? 'border-[#e64326] bg-[#1a0f0d]'
-                            : 'border-[#ffaa00] bg-[#1a140a]'
-                      }`}
+                      className="relative flex flex-col justify-between rounded-xl mc-panel border-2 p-5 shadow-xl"
+                      style={{
+                        borderColor: `${prize.color}90`,
+                        backgroundColor: `${prize.color}0c`,
+                      }}
                     >
                       <div>
                         <div className="mb-3 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            {isFirst && (
-                              <img
-                                src={assetPath('/picsel/diamond.png')}
-                                alt=""
-                                aria-hidden="true"
-                                style={{ imageRendering: 'pixelated' }}
-                                className="size-6 shrink-0"
-                              />
-                            )}
                             <span
                               className="font-pixel text-xl sm:text-2xl font-bold"
                               style={{ color: prize.color }}
                             >
-                              #{prize.rank}
+                              {prize.rank}
                             </span>
                           </div>
                           <span
@@ -365,7 +348,6 @@ export function Prizes() {
                               border: `1px solid ${prize.color}60`,
                             }}
                           >
-                            {isFirst && <Crown className="size-3" />}
                             {prize.badge}
                           </span>
                         </div>
@@ -376,7 +358,7 @@ export function Prizes() {
 
                         <div className="my-3.5 rounded border border-white/10 bg-black/55 px-3 py-2.5 text-center">
                           <span className="mb-0.5 block font-pixel text-[9px] text-white/55">
-                            CASH BOUNTY
+                            STATUS
                           </span>
                           <span className="font-pixel text-lg sm:text-xl text-[#55ff55] mc-text-shadow">
                             {prize.reward}
@@ -408,7 +390,7 @@ export function Prizes() {
                 <div className="mb-3 flex items-center gap-2">
                   <Gift className="size-4 text-[#ffdd59]" />
                   <h3 className="font-pixel text-xs sm:text-sm tracking-wider text-white">
-                    SPECIAL DIMENSIONAL BOUNTIES &amp; GUILD PRIZES
+                    EVENT DETAILS · IN PROGRESS
                   </h3>
                 </div>
 
