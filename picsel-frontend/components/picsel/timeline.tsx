@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -17,15 +18,17 @@ import { useEffect, useState } from "react";
 import { assetPath, TIMELINE_STAGES } from "@/lib/site";
 import { sound } from "@/lib/sound";
 
-const STAGE_ICONS = [Users, Hammer, Trophy];
+const STAGE_ICONS = [BookOpen, Users, Hammer, Sparkles, Trophy];
 
 const CREEPER_NOTES = [
+  "Orientation · details to be announced",
   "Online preliminary review and shortlisting",
-  "Day 1 · Friday, 5 February 2027 · tentative",
-  "Day 2 · Saturday, 6 February 2027 · tentative",
+  "Day 1 · hackathon begins at 9:00 AM · date tentative",
+  "Day 2 · mystery element challenge · date tentative",
+  "Final judging and award ceremony · schedule to be announced",
 ];
 
-const TRACK_STATIONS = [12, 50, 88];
+const TRACK_STATIONS = [10, 30, 50, 70, 90];
 
 type TimeOfDayKey = "sunrise" | "noon" | "sunset" | "night";
 
@@ -57,14 +60,21 @@ const TIME_SCENES: Record<
 
 const PHASE_TIME_OF_DAY: TimeOfDayKey[] = [
   "sunrise",
+  "sunrise",
   "noon",
   "sunset",
+  "night",
 ];
 
 const WORLD_THEME: Record<
   string,
   { accent: string; glow: string; bgTint: string }
 > = {
+  Orientation: {
+    accent: "#d670ff",
+    glow: "rgba(214, 112, 255, 0.25)",
+    bgTint: "rgba(214, 112, 255, 0.12)",
+  },
   "Day 0": {
     accent: "#88e33e",
     glow: "rgba(136, 227, 62, 0.25)",
@@ -79,6 +89,11 @@ const WORLD_THEME: Record<
     accent: "#ff773d",
     glow: "rgba(255, 119, 61, 0.28)",
     bgTint: "rgba(230, 67, 38, 0.24)",
+  },
+  "Final Phase": {
+    accent: "#ffdd59",
+    glow: "rgba(255, 221, 89, 0.28)",
+    bgTint: "rgba(255, 221, 89, 0.14)",
   },
 };
 
@@ -251,7 +266,7 @@ export function Timeline() {
           <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/25 bg-black/65 px-3.5 py-1 backdrop-blur-sm">
             <CalendarDays className="size-3.5 text-[#ffdd59]" />
             <span className="font-pixel text-[11px] uppercase tracking-widest text-[#ffdd59]">
-              ONLINE ROUND + TWO OFFLINE DAYS · {activeScene.label}
+              ONLINE ROUND · TWO OFFLINE DAYS · FINAL PHASE · {activeScene.label}
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
@@ -322,7 +337,7 @@ export function Timeline() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5">
                 <span className="font-mono text-xs font-semibold text-white/80">
                   {atLastStage
-                    ? "Day 2 · Scroll down for FAQ"
+                    ? "Final phase · Scroll down for FAQ"
                     : `Next: ${splitDayTime(TIMELINE_STAGES[selectedIndex + 1].day).dayLabel}`}
                 </span>
 
@@ -404,8 +419,8 @@ export function Timeline() {
             className="pointer-events-none absolute left-0 top-[19px] h-1 bg-[#ff4757] shadow-[0_0_12px_#ff4757]"
           />
 
-          {/* One station for each day of the two-day event */}
-          <div className="relative mx-auto grid max-w-[1440px] grid-cols-3 px-1.5 sm:px-6">
+          {/* One station for each timeline phase */}
+          <div className="relative mx-auto grid max-w-[1440px] grid-cols-5 px-1.5 sm:px-6">
             {TIMELINE_STAGES.map((stop, idx) => {
               const isCurrent = idx === selectedIndex;
               const isVisited = idx <= selectedIndex;

@@ -32,6 +32,7 @@ interface VillageHouse {
   members: string[];
   seniorCouncil?: Array<{ name: string; role: string }>;
   fyCount?: number;
+  fyCouncil?: string[];
   box: { left: string; top: string; width: string; height: string };
   lights: ReadonlyArray<{ left: string; top: string; size: string; color: string }>;
   cardClass: string;
@@ -56,6 +57,14 @@ const VILLAGE_TEAMS: VillageHouse[] = [
       { name: "Rushikesh", role: "Editor" },
     ],
     fyCount: 6,
+    fyCouncil: [
+      "Raj Bansal",
+      "Dhruv Shetty",
+      "Rituja Dongre",
+      "Shruthi Shenoy",
+      "Suyash Valvaikar",
+      "Shounak Karandikar",
+    ],
     members: [],
     box: { left: "37%", top: "20%", width: "22%", height: "35%" },
     lights: [
@@ -327,11 +336,13 @@ export function EventCountdown() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" aria-label="Hackathon stages">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Hackathon stages">
           {[
-            ["Online round", "Preliminary review and shortlisting · date to be announced"],
+            ["Orientation", "Before online round · schedule to be announced"],
+            ["Online round", "Preliminary review and shortlisting ·"],
             ["Day 1 · Friday", "5 February 2027 · offline · tentative"],
             ["Day 2 · Saturday", "6 February 2027 · offline · tentative"],
+            ["Final phase", "Final judging and award ceremony · schedule to be announced"],
           ].map(([day, date]) => (
             <div
               key={day}
@@ -418,10 +429,6 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
                   <span>First year through final year</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
-                  <span>Expected participation: 1,000–1,500 (estimate)</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
@@ -650,6 +657,13 @@ function PixelMemberHead({ accent, index }: { accent: string; index: number }) {
 
 function VillageTeamCard({ house }: { house: VillageHouse }) {
   if (house.kind === "council") {
+    const fyCouncil =
+      house.fyCouncil ??
+      Array.from(
+        { length: house.fyCount ?? 6 },
+        (_, index) => `FY Council #${index + 1}`,
+      );
+
     return (
       <div
         className="w-[340px] sm:w-[430px] rounded-xl mc-panel border-2 bg-[#0f141e]/95 p-4 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)] backdrop-blur-md"
@@ -709,12 +723,12 @@ function VillageTeamCard({ house }: { house: VillageHouse }) {
             FIRST YEAR COUNCIL ({house.fyCount ?? 6})
           </span>
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-            {Array.from({ length: house.fyCount ?? 6 }, (_, i) => (
+            {fyCouncil.map((name) => (
               <div
-                key={i}
+                key={name}
                 className="rounded border border-white/10 bg-[#131b29]/85 px-2 py-1 text-center font-mono text-[10px] text-white/80"
               >
-                FY Council #{i + 1}
+                {name}
               </div>
             ))}
           </div>

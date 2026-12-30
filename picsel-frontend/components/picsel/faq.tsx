@@ -59,10 +59,6 @@ const FAQ_CATEGORIES: FaqCategory[] = [
         a: "Students across VESIT departments, including B.E., MCA, and M.Tech, from first year through final year are eligible. Teams are expected to have mostly three members; final team rules are to be announced.",
       },
       {
-        q: "How many participants are expected?",
-        a: "Expected participation is estimated at 1,000–1,500 people. This is an estimate, not confirmed attendance.",
-      },
-      {
         q: "When does registration open or close?",
         a: "Registration dates, deadlines, and requirements have not been announced.",
       },

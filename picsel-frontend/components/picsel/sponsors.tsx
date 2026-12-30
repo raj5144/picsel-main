@@ -29,6 +29,7 @@ const SPONSORS: Sponsor[] = [
     name: "Sooshmaps",
     shortLabel: "SOOSHMAPS",
     category: "cash",
+    classification: "Silver Sponsor",
     contribution: "₹15,000 official cash sponsorship",
     summary: "The first official PICSEL sponsor.",
     support: ["Official cash sponsorship: ₹15,000"],
@@ -377,11 +378,11 @@ export function Sponsors() {
           <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/20 bg-[#233047]/90 px-3.5 py-1">
             <Sparkles className="size-3.5 text-[#ffdd59]" />
             <span className="font-pixel text-[11px] uppercase tracking-widest text-[#ffdd59]">
-              OFFICIAL PICSEL SPONSORS
+              SECTOR 03 · PARTNER LOOT CHEST
             </span>
           </div>
           <h2 className="font-pixel text-2xl leading-tight tracking-wide text-white mc-text-shadow sm:text-4xl">
-            SPONSORS
+            SPONSORS &amp; ALLIES
           </h2>
         </header>
 
@@ -398,60 +399,61 @@ export function Sponsors() {
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-0.5">
                   <span className="font-pixel text-sm text-[#3f3f3f] sm:text-base">
-                    Official Sponsors
+                    Large Chest
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-[#555555]">
-                    SELECT A SPONSOR FOR DETAILS
+                    CLICK ANY SLOT TO INSPECT
                   </span>
                 </div>
 
                 <div className="mb-3">
                   <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#7a4b00] sm:text-xs">
-                    CASH SPONSORS
+                    GOLD SPONSORS
                   </span>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-                    {SPONSORS.filter((sponsor) => sponsor.category === "cash").map(
-                      (sponsor) => (
-                        <SponsorSlot
-                          key={sponsor.id}
-                          sponsor={sponsor}
-                          onSelect={() => openSponsor(sponsor)}
-                        />
-                      ),
-                    )}
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                    {SPONSORS.filter(
+                      (sponsor) => sponsor.classification === "Gold Sponsor",
+                    ).map((sponsor) => (
+                      <SponsorSlot
+                        key={sponsor.id}
+                        sponsor={sponsor}
+                        onSelect={() => openSponsor(sponsor)}
+                      />
+                    ))}
                   </div>
                 </div>
 
-                <div>
+                <div className="mb-3">
                   <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#155e75] sm:text-xs">
-                    IN-KIND SPONSOR
+                    SILVER SPONSORS
                   </span>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-                    {SPONSORS.filter((sponsor) => sponsor.category === "in-kind").map(
-                      (sponsor) => (
-                        <SponsorSlot
-                          key={sponsor.id}
-                          sponsor={sponsor}
-                          onSelect={() => openSponsor(sponsor)}
-                        />
-                      ),
-                    )}
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                    {SPONSORS.filter(
+                      (sponsor) => sponsor.classification === "Silver Sponsor",
+                    ).map((sponsor) => (
+                      <SponsorSlot
+                        key={sponsor.id}
+                        sponsor={sponsor}
+                        onSelect={() => openSponsor(sponsor)}
+                      />
+                    ))}
                   </div>
                 </div>
-                <div className="mt-3">
+
+                <div className="mb-3">
                   <span className="mb-1.5 block px-0.5 font-pixel text-[10px] text-[#514080] sm:text-xs">
-                    CONTRIBUTION DETAILS TO BE CONFIRMED
+                    IN-KIND SPONSORS
                   </span>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-                    {SPONSORS.filter((sponsor) => sponsor.category === "unconfirmed").map(
-                      (sponsor) => (
-                        <SponsorSlot
-                          key={sponsor.id}
-                          sponsor={sponsor}
-                          onSelect={() => openSponsor(sponsor)}
-                        />
-                      ),
-                    )}
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                    {SPONSORS.filter(
+                      (sponsor) => sponsor.category === "in-kind",
+                    ).map((sponsor) => (
+                      <SponsorSlot
+                        key={sponsor.id}
+                        sponsor={sponsor}
+                        onSelect={() => openSponsor(sponsor)}
+                      />
+                    ))}
                   </div>
                 </div>
               </motion.div>
@@ -479,7 +481,9 @@ export function Sponsors() {
               className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-[#ffdd59]/45 bg-[#161e2e]/90 px-3.5 py-1 font-pixel text-[10px] tracking-wider text-[#ffdd59] shadow-lg sm:text-[11px]"
             >
               {!chestOpen && <ChevronDown className="size-3.5 shrink-0" />}
-              {chestOpen ? "SPONSORS REVEALED" : "CLICK TO VIEW SPONSORS"}
+              {chestOpen
+                ? "LOOT UNPACKED · SCROLL DOWN FOR PRIZES"
+                : "SCROLL DOWN OR CLICK CHEST TO OPEN"}
             </motion.span>
           </motion.button>
         </div>
